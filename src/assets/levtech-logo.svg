@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 185 50">
+  <rect x="0" y="0" width="42" height="50" rx="11" fill="#2563EB"/>
+  <path d="M12 15h3.5v15H23v3.5H12zM20 15h14v3.5h-5.25v15h-3.5v-15H20z" fill="#F8FAFC"/>
+  <text x="54" y="34" fill="#F8FAFC" font-family="Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="1.7">LEV<tspan fill="#60A5FA">TECH</tspan></text>
+</svg>

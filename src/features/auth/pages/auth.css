@@ -1,0 +1,252 @@
+/* The two pseudo-elements provide the artwork and slogan next to the real form. */
+@scope (#root:has(> main > form input:is(
+  [autocomplete="current-password"],
+  [name="confirm_password"],
+  [aria-describedby="reset-message"]
+))) {
+  :scope::after {
+    content: "© 2026 LevTech";
+    display: block;
+    padding: 22px var(--lt-gutter) 30px;
+    color: var(--lt-muted);
+    text-align: center;
+    font-size: 14px;
+  }
+
+  :scope > main {
+    --art-padding: clamp(22px, 2.65vw, 38px);
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-rows: 1fr repeat(4, auto) 1fr;
+    column-gap: clamp(32px, 9.8vw, 140px);
+    box-sizing: border-box;
+    width: min(100%, 1440px);
+    margin-inline: auto;
+    padding: 35px max(var(--lt-gutter), 10%) 30px var(--lt-gutter);
+  }
+
+  main::before,
+  main::after {
+    grid-area: 1 / 1 / -1;
+    pointer-events: none;
+  }
+
+  main::before {
+    content: "NEXT LEVEL PERFORMANCE";
+    display: flex;
+    align-items: end;
+    box-sizing: border-box;
+    min-height: clamp(570px, 50.35vw, 725px);
+    padding: var(--art-padding);
+    padding-bottom: clamp(148px, 13.7vw, 198px);
+    border: 1px solid var(--lt-border);
+    border-radius: 22px;
+    background:
+      url("../../../assets/levtech-hardware.svg") center 15% / auto 66% no-repeat,
+      radial-gradient(ellipse at 54% 45%, #172e52 0%, #0b111d 71%);
+    color: var(--lt-accent);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .2em;
+  }
+
+  main::after {
+    content: "Built for your\A next upgrade.";
+    align-self: end;
+    justify-self: start;
+    margin: var(--art-padding);
+    padding-bottom: clamp(20px, 4.8vw, 68px);
+    color: var(--lt-text);
+    background: linear-gradient(var(--lt-accent), var(--lt-accent)) left bottom / 35px 4px no-repeat;
+    font-size: clamp(28px, 2.8vw, 40px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -.045em;
+    white-space: pre-line;
+  }
+
+  main > * {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  main > h1 {
+    grid-row: 2;
+    margin-bottom: 30px;
+  }
+
+  main > h1::before {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 24px;
+    border-radius: 14px;
+    background-color: #172554;
+    background-image: radial-gradient(circle, transparent 3px, var(--lt-accent) 3.5px 4.5px, transparent 5px 8px, var(--lt-accent) 8.5px 9.5px, transparent 10px);
+  }
+
+  main:has(input[autocomplete="current-password"]) > h1::after {
+    content: "Sign in to your LevTech account.";
+    display: block;
+    margin-top: 15px;
+    color: var(--lt-muted);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: normal;
+  }
+
+  main > form {
+    grid-row: 3;
+    display: grid;
+    gap: 18px;
+  }
+
+  @media (min-width: 1050px) {
+    main > form::after {
+      content: "Premium hardware. Unlimited possibilities." / "";
+      position: absolute;
+      bottom: calc(48px + var(--art-padding));
+      left: calc(var(--lt-gutter) + var(--art-padding));
+      color: var(--lt-muted);
+      pointer-events: none;
+    }
+  }
+
+  form > [role="alert"]:empty,
+  #reset-message:empty {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  form > button[type="submit"] {
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  form > button[type="submit"]::after {
+    content: "→" / "";
+    margin-inline-start: 12px;
+  }
+
+  form label {
+    position: relative;
+    --field-icon: var(--lt-icon-person);
+  }
+
+  form label:has(input[type="email"]),
+  form label:has(input[autocomplete="username"]):not(:has(input[name])) {
+    --field-icon: var(--lt-icon-mail);
+  }
+
+  form label:has(input[type="password"]) {
+    --field-icon: var(--lt-icon-lock);
+  }
+
+  form label::after {
+    content: "";
+    position: absolute;
+    inset: auto auto 19px 16px;
+    width: 16px;
+    height: 16px;
+    background: var(--lt-muted);
+    mask: var(--field-icon) center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  form input {
+    padding-inline-start: 43px;
+  }
+
+  main > p:has(> a),
+  main > a {
+    justify-self: center;
+    margin: 0;
+    font-size: 14px;
+  }
+
+  main > p:has(> a[href="/register"]) {
+    grid-row: 4;
+    margin-top: 18px;
+  }
+
+  main > p:has(> a[href="/forgot-password"]) {
+    grid-row: 5;
+    justify-self: end;
+  }
+
+  main > p > a,
+  main > a {
+    display: inline-block;
+    padding-block: 6px;
+  }
+
+  #reset-message:not(:empty),
+  main > a {
+    margin-top: 12px;
+  }
+
+  @media (min-width: 1050px) {
+    form[method="post"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 14px;
+    }
+
+    form[method="post"] > :is([role="alert"], button) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 800px) {
+    :scope > main {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+      row-gap: 10px;
+      max-width: 560px;
+      padding: 28px var(--lt-gutter);
+    }
+
+    main::before,
+    main::after {
+      grid-area: 1 / 1;
+    }
+
+    main::before {
+      min-height: 185px;
+      align-items: start;
+      padding: 46px 15px 15px;
+      background-size: auto 84%, cover;
+      background-position: 97% center, center;
+      font-size: clamp(9px, 2.3vw, 12px);
+      letter-spacing: .1em;
+    }
+
+    main::after {
+      align-self: center;
+      margin: 29px 15px 0;
+      padding-bottom: 14px;
+      font-size: clamp(21px, 5.7vw, 30px);
+    }
+
+    main > * {
+      grid-column: 1;
+    }
+
+    main > h1 {
+      margin: 12px 0 10px;
+    }
+
+    main > h1::before {
+      display: none;
+    }
+
+    main > p:has(> a[href="/register"]) {
+      margin-top: 6px;
+    }
+  }
+}

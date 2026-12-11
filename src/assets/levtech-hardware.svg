@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 470">
+  <defs>
+    <linearGradient id="chassis" x2="100%" y2="100%">
+      <stop stop-color="#223553"/>
+      <stop offset="1" stop-color="#0c1320"/>
+    </linearGradient>
+    <radialGradient id="fan-light">
+      <stop offset=".68" stop-color="#080b12"/>
+      <stop offset=".82" stop-color="#111e33"/>
+      <stop offset=".90" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#0d1627"/>
+    </radialGradient>
+    <path id="blade" d="M-3 3C-13-8-12-34 3-47C13-51 21-39 14-24C11-13 6-3-3 3Z" fill="#22395e"/>
+    <g id="fan">
+      <circle r="61" fill="#09111d" stroke="#334e73" stroke-width="2.5"/>
+      <circle r="54" fill="url(#fan-light)" stroke="#325d95" stroke-width="1.5"/>
+      <circle r="51" fill="none" stroke="#60a5fa" stroke-width="2.5"/>
+      <use href="#blade"/>
+      <use href="#blade" transform="rotate(60)"/>
+      <use href="#blade" transform="rotate(120)"/>
+      <use href="#blade" transform="rotate(180)"/>
+      <use href="#blade" transform="rotate(240)"/>
+      <use href="#blade" transform="rotate(300)"/>
+      <circle r="11" fill="#0c1626" stroke="#60a5fa" stroke-width=".8"/>
+    </g>
+  </defs>
+  <path d="M35 14H351L400 56V422L351 448H35Z" fill="url(#chassis)" stroke="#456489" stroke-width="2.5"/>
+  <rect x="49" y="31" width="298" height="400" rx="11" fill="#0c1320" stroke="#263c5a"/>
+  <use href="#fan" x="83" y="95"/>
+  <use href="#fan" x="281" y="83"/>
+  <use href="#fan" x="83" y="236"/>
+  <use href="#fan" x="281" y="220"/>
+  <use href="#fan" x="281" y="358"/>
+  <rect x="64" y="299" width="166" height="55" rx="7" fill="#162235" stroke="#60a5fa" stroke-width=".8"/>
+  <path d="M77 312h140M77 320h140M77 328h140" stroke="#2c3d55"/>
+  <text x="147" y="343" fill="#b5d7ff" font-family="Arial, sans-serif" font-size="9" letter-spacing="2.5" text-anchor="middle">LEVTECH GPU</text>
+</svg>
