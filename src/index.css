@@ -1,6 +1,7 @@
 @import "./features/auth/account-theme.css";
 @import "./features/auth/pages/auth.css";
 @import "./features/users/pages/users.css";
+@import "./features/cart/pages/commerce.css";
 
 body {
   margin: 0;

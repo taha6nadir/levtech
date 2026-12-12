@@ -1,3 +1,5 @@
+![LevTech — Engineer your next level, featuring a panoramic gaming PC illustration](src/assets/banners/levtech-panorama-banner-4k.png)
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
