@@ -61,7 +61,6 @@ export const Register = () => {
       createdAt: new Date().toISOString(),
     };
     dispatch(addUser(newUser));
-    console.log(users);
     navigate("/login");
   }
 
