@@ -1,0 +1,17 @@
+.auth-overlay { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: rgba(3, 9, 6, .72); backdrop-filter: blur(2px); }
+
+.auth-modal { position: relative; width: min(400px, 100%); display: flex; flex-direction: column; gap: 14px; padding: 28px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 24px 70px rgba(0, 0, 0, .5); }
+.auth-close { position: absolute; top: 10px; right: 12px; width: 30px; height: 30px; display: grid; place-items: center; color: var(--muted); background: transparent; border: 0; font-size: 14px; cursor: pointer; }
+.auth-close:hover { color: var(--white); }
+.auth-badge { align-self: flex-start; padding: 4px 9px; color: #101611; background: var(--red); font-size: 10px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+.auth-modal h2 { margin: 0; font-size: 22px; letter-spacing: -.4px; }
+.auth-modal p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.auth-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 2px; }
+.auth-role { display: grid; gap: 4px; padding: 12px 14px; text-align: left; color: var(--white); background: #0b1712; border: 1px solid #26362d; font: inherit; cursor: pointer; transition: border-color .15s ease, background-color .15s ease; }
+.auth-role:hover { border-color: #3a5145; }
+.auth-role.is-selected { border-color: var(--red); background: rgba(255, 96, 100, .08); }
+.auth-role-name { font: 700 14px 'DM Sans', 'Segoe UI', sans-serif; }
+.auth-role-note { color: var(--muted); font-size: 11px; line-height: 1.4; }
+.auth-submit { height: 44px; margin-top: 4px; color: #101611; background: var(--red); border: 0; font: 700 14px 'DM Sans', 'Segoe UI', sans-serif; cursor: pointer; }
+.auth-submit:hover { background: #ff777b; }
+.auth-submit:disabled { color: var(--muted); background: #1a2a22; cursor: not-allowed; }
