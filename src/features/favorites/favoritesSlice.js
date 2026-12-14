@@ -8,6 +8,7 @@ const favoritesSlice = createSlice({
   name: 'favorites',
   initialState,
   reducers: {
+    replaceItems(state, action) { state.items = Array.isArray(action.payload) ? action.payload : []; },
     toggleFavorite(state, action) {
       const product = action.payload;
       if (!product?.id) return;

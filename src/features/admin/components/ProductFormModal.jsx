@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { categories, categoryLabelBySlug } from '../../categories/data/categories';
+import { useSelector } from 'react-redux';
+import { selectCategories } from '../../categories/categoriesSlice';
 import '../../../styles/admin.css';
 
 const money = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
 
-const CATEGORY_OPTIONS = categories.map(([, name, , slug]) => ({ slug, name }));
+
 
 const EMPTY_DRAFT = {
   name: '',
@@ -33,6 +34,9 @@ function toDraft(product, defaultCategory = 'cpus') {
 }
 
 export default function ProductFormModal({ product, defaultCategory = 'cpus', onClose, onSubmit }) {
+  const categories=useSelector(selectCategories);
+  const CATEGORY_OPTIONS=categories;
+  const categoryLabelBySlug=Object.fromEntries(categories.map(c=>[c.slug,c.name]));
   const [draft, setDraft] = useState(() => toDraft(product, defaultCategory));
   const [errors, setErrors] = useState({});
   const [imageBroken, setImageBroken] = useState(false);
@@ -71,7 +75,8 @@ export default function ProductFormModal({ product, defaultCategory = 'cpus', on
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    const categorySlug = draft.category || defaultCategory || 'cpus';
+    const categorySlug = draft.category || defaultCategory || categories[0]?.slug;
+    if(!categorySlug || !categories.some(c=>c.slug===categorySlug)){setErrors({category:'Select an available category.'});return;}
 
     onSubmit({
       name,
@@ -129,10 +134,12 @@ export default function ProductFormModal({ product, defaultCategory = 'cpus', on
             <label className="auth-field">
               <span>Category</span>
               <select value={draft.category} onChange={setField('category')}>
+                <option value="">Select a category</option>
                 {CATEGORY_OPTIONS.map((option) => (
                   <option key={option.slug} value={option.slug}>{option.name}</option>
                 ))}
               </select>
+              {errors.category && <em className="admin-field-error">{errors.category}</em>}
             </label>
 
             <div className="admin-form-row">

@@ -1,3 +1,4 @@
+import { selectCommerceProducts } from "../../products/commerceSelectors";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addCategory, updateCategory, deleteCategory } from "../categoriesSlice";
@@ -5,7 +6,7 @@ import AdminNavigation from "../components/AdminNavigation";
 
 export default function AdminCategories() {
   const categories = useSelector((state) => state.categories.categories);
-  const products = useSelector((state) => state.products?.products);
+  const products = useSelector(selectCommerceProducts);
   const dispatch = useDispatch();
   const [search, setSearch] = useState("");
   const [form, setForm] = useState(null);
@@ -41,7 +42,7 @@ export default function AdminCategories() {
   }
 
   function removeCategory(category) {
-    if (Array.isArray(products) && products.some((product) => product.categoryId === category.id)) {
+    if ((category.count != null && category.count > 0) || (Array.isArray(products) && products.some((product) => product.categoryId === category.id && product.isActive !== false))) {
       setError("Move this category's products to another category before deleting it.");
       return;
     }

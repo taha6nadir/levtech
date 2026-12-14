@@ -5,19 +5,6 @@ import { createSlice } from "@reduxjs/toolkit";
 // exists the UI prefers live product data and falls back to the snapshot.
 export const formatPrice = (value) => `£${Number(value || 0).toFixed(2)}`;
 
-function loadCartItems() {
-    try {
-        const stored = JSON.parse(localStorage.getItem("cart"));
-        return Array.isArray(stored) ? stored : [];
-    } catch (error) {
-        return [];
-    }
-}
-
-function persistCartItems(items) {
-    localStorage.setItem("cart", JSON.stringify(items));
-}
-
 function wholeQuantity(value) {
     const quantity = Number(value);
     return Number.isFinite(quantity) ? Math.max(1, Math.floor(quantity)) : 1;
@@ -26,9 +13,10 @@ function wholeQuantity(value) {
 const cartSlice = createSlice({
     name: "cart",
     initialState: {
-        items: loadCartItems()
+        items: []
     },
     reducers: {
+        replaceItems: (state, action) => { state.items = Array.isArray(action.payload) ? action.payload : []; },
         addToCart: (state, action) => {
             const { productId, quantity = 1, productName, unitPrice, image, stock, slug } = action.payload;
             const amount = wholeQuantity(quantity);
@@ -51,7 +39,6 @@ const cartSlice = createSlice({
                 });
             }
 
-            persistCartItems(state.items);
         },
         updateQuantity: (state, action) => {
             const { productId, quantity } = action.payload;
@@ -59,16 +46,16 @@ const cartSlice = createSlice({
 
             if (item) {
                 item.quantity = wholeQuantity(quantity);
-                persistCartItems(state.items);
+
             }
         },
         removeFromCart: (state, action) => {
             state.items = state.items.filter((item) => item.productId !== action.payload);
-            persistCartItems(state.items);
+
         },
         clearCart: (state) => {
             state.items = [];
-            persistCartItems(state.items);
+
         }
     }
 });

@@ -15,12 +15,13 @@ import {
   viewPage,
   selectProducts,
   selectProductsStatus,
+  selectProductsTotalPages,
 } from '../../products/productsSlice';
 import { removeFavorite } from '../../favorites/favoritesSlice';
-import { categories } from '../../categories/data/categories';
+import { selectCategories } from '../../categories/categoriesSlice';
 import '../../../styles/admin.css';
 
-const ADMIN_LIMIT = 50;
+const ADMIN_LIMIT = 20;
 
 const money = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
 
@@ -39,19 +40,23 @@ export default function AdminProductsPage() {
   const catalog = useSelector(selectCatalog);
   const apiProducts = useSelector(selectProducts);
   const status = useSelector(selectProductsStatus);
+  const categories = useSelector(selectCategories);
+  const totalPages = useSelector(selectProductsTotalPages);
+  const [page,setPage] = useState(1);
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState(null);
-  const [category, setCategory] = useState('cpus');
+  const [category, setCategory] = useState('');
 
   useEffect(() => {
-    const query = { category, page: 1, limit: ADMIN_LIMIT };
+    const query = { category, page, limit: ADMIN_LIMIT };
     dispatch(viewPage(query));
-    dispatch(fetchCategoryProducts(query));
-  }, [dispatch, category]);
+    const request=dispatch(fetchCategoryProducts(query));
+    return ()=>request.abort();
+  }, [dispatch, category, page]);
 
   const products = useMemo(
-    () => applyCatalog(apiProducts, catalog, { category }),
-    [apiProducts, catalog, category]
+    () => applyCatalog(apiProducts, catalog, { category, page }),
+    [apiProducts, catalog, category, page]
   );
 
   const openCreate = () => {
@@ -97,8 +102,8 @@ export default function AdminProductsPage() {
         <div className="admin-actions">
           <label className="admin-category-field">
             <span>Category</span>
-            <select value={category} onChange={(event) => setCategory(event.target.value)}>
-              {categories.map(([, name, , slug]) => <option key={slug} value={slug}>{name}</option>)}
+            <select value={category} onChange={(event) => {setCategory(event.target.value);setPage(1);}}>
+              <option value="">All categories</option>{categories.map(c => <option key={c.id} value={c.slug}>{c.name}</option>)}
             </select>
           </label>
           <button type="button" className="admin-primary" onClick={openCreate}>Add product</button>
@@ -107,7 +112,7 @@ export default function AdminProductsPage() {
       </div>
 
       <p className="admin-note">
-        The API is read-only, so edits and deletions are stored as local overrides. Showing up to {ADMIN_LIMIT} products from the API.
+        The API is read-only, so edits and deletions are stored as local overrides. Showing {ADMIN_LIMIT} products per API page.
       </p>
 
       {(status === 'loading' || status === 'idle') && <div className="admin-table-skeleton" aria-busy="true" />}
@@ -160,6 +165,7 @@ export default function AdminProductsPage() {
         </div>
       )}
 
+      {status === 'ready' && <div className="admin-pagination"><button type="button" className="admin-ghost" disabled={page<=1} onClick={()=>setPage(p=>p-1)}>Previous</button><span>Page {page} of {totalPages}</span><button type="button" className="admin-ghost" disabled={page>=totalPages} onClick={()=>setPage(p=>p+1)}>Next</button></div>}
       {catalog.deleted.length > 0 && (
         <div className="admin-hidden">
           <h2>Hidden products</h2>
