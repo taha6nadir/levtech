@@ -23,6 +23,7 @@ export default function LikedPage() {
           <h2>Sign in to see your liked products</h2>
           <p>Your likes are saved on this device. Log in to view them.</p>
           <button type="button" className="liked-login" onClick={openLogin}>Log in</button>
+          <Link to="/products">Browse all products</Link>
         </div>
       </section>
     );
@@ -35,14 +36,17 @@ export default function LikedPage() {
           <h1>Liked products</h1>
           <p>Saved on this device and kept after a refresh.</p>
         </div>
-        {items.length > 0 && <button type="button" className="liked-clear" onClick={() => dispatch(clearFavorites())}>Clear all</button>}
+        <div style={{display:"flex",gap:12,flexWrap:"wrap",alignItems:"center"}}>
+          <Link className="customer-secondary" to="/products">Continue shopping →</Link>
+          {items.length > 0 && <button type="button" className="liked-clear" onClick={() => dispatch(clearFavorites())}>Clear all</button>}
+        </div>
       </div>
 
       {items.length === 0 ? (
         <div className="products-message">
           <h2>No liked products yet</h2>
           <p>Tap the heart on any product to save it here.</p>
-          <Link to="/category/cpus">Browse CPUs</Link>
+          <Link to="/products">Browse all products</Link>
         </div>
       ) : (
         <div className="products-results">
