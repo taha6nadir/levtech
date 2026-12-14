@@ -47,3 +47,5 @@
 @media(max-width:1050px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.administration-shell{grid-template-columns:1fr}.administration-sidebar{position:static;height:auto;padding:14px;gap:12px}.administration-sidebar nav{display:flex;flex-wrap:wrap}.administration-sidebar nav a{padding:8px 10px}.administration-sidebar-bottom{display:flex;margin:0}.administration-label{display:none}.admin-dashboard-grid{grid-template-columns:1fr}.admin-content{padding-top:24px}.administration-brand{padding-bottom:10px}.admin-content .admin-users-page>form{grid-template-columns:1fr}}
 @media(max-width:420px){.admin-stats{grid-template-columns:1fr}.administration-topbar{flex-wrap:wrap}}
+
+.administration-dragon{width:44px;height:44px;object-fit:contain;flex-shrink:0}
