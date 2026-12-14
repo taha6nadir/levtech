@@ -1,15 +1,15 @@
 /* Shared only by Developer 3's cart, category and order pages. */
 @scope (#root:has(> main[data-commerce]), .home-page > main[data-commerce], .admin-content > main[data-commerce]) {
   :scope {
-    --lt-background: #080b12;
-    --lt-surface: #111827;
-    --lt-secondary: #1e293b;
-    --lt-border: #263244;
-    --lt-blue: #2563eb;
-    --lt-accent: #60a5fa;
-    --lt-text: #f8fafc;
-    --lt-muted: #94a3b8;
-    --lt-input: #0d1320;
+    --lt-background: #101010;
+    --lt-surface: #202020;
+    --lt-secondary: #292929;
+    --lt-border: #383838;
+    --lt-blue: #f97316;
+    --lt-accent: #fdba74;
+    --lt-text: #fafafa;
+    --lt-muted: #a3a3a3;
+    --lt-input: #171717;
     --lt-radius: 10px;
     --lt-card-radius: 20px;
     min-height: 100vh;
@@ -81,7 +81,7 @@
     min-height: 48px;
     margin-top: 6px;
     padding: 11px 14px;
-    border: 1px solid #344258;
+    border: 1px solid #444444;
     border-radius: var(--lt-radius);
     background: var(--lt-input);
     color: var(--lt-text);
@@ -93,7 +93,7 @@
     display: inline-block;
     min-height: 44px;
     padding: 9px 16px;
-    border: 1px solid #344258;
+    border: 1px solid #444444;
     border-radius: var(--lt-radius);
     background: transparent;
     color: var(--lt-text);
@@ -103,7 +103,7 @@
   }
   button:hover { background: var(--lt-secondary); }
   button[type="submit"], .commerce-primary, .commerce-toolbar > button { background: var(--lt-blue); border-color: transparent; color: #fff; font-weight: 600; }
-  button[type="submit"]:hover, .commerce-primary:hover, .commerce-toolbar > button:hover { background: #1d4ed8; }
+  button[type="submit"]:hover, .commerce-primary:hover, .commerce-toolbar > button:hover { background: #c2410c; }
   button:disabled { opacity: .5; cursor: not-allowed; }
   :is(a, button, input, select, textarea):focus-visible { outline: 2px solid var(--lt-accent); outline-offset: 3px; }
   .commerce-columns { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr); gap: 24px; }

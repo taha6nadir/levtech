@@ -8,17 +8,17 @@
   #manage-users-error
 ))) {
   :scope {
-    --lt-background: #080b12;
-    --lt-surface: #111827;
-    --lt-secondary: #1e293b;
-    --lt-border: #263244;
-    --lt-blue: #2563eb;
-    --lt-accent: #60a5fa;
-    --lt-text: #f8fafc;
-    --lt-muted: #94a3b8;
+    --lt-background: #101010;
+    --lt-surface: #202020;
+    --lt-secondary: #292929;
+    --lt-border: #383838;
+    --lt-blue: #f97316;
+    --lt-accent: #fdba74;
+    --lt-text: #fafafa;
+    --lt-muted: #a3a3a3;
     --lt-success: #22c55e;
     --lt-danger: #ef4444;
-    --lt-input: #0d1320;
+    --lt-input: #171717;
     --lt-gutter: clamp(20px, 4.45vw, 64px);
     --lt-radius: 10px;
     --lt-card-radius: 20px;
@@ -115,7 +115,7 @@
     min-height: 54px;
     margin-top: 6px;
     padding: 12px 15px;
-    border: 1px solid #344258;
+    border: 1px solid #444444;
     border-radius: var(--lt-radius);
     background-color: var(--lt-input);
     color: var(--lt-text);
@@ -146,7 +146,7 @@
     box-sizing: border-box;
     min-height: 44px;
     padding: 9px 16px;
-    border: 1px solid #344258;
+    border: 1px solid #444444;
     border-radius: var(--lt-radius);
     background: transparent;
     color: var(--lt-text);
@@ -168,7 +168,7 @@
   }
 
   main button[type="submit"]:hover {
-    background: #1d4ed8;
+    background: #c2410c;
   }
 
   :is(nav, main) :is(a, button):focus-visible {

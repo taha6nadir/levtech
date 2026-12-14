@@ -44,7 +44,7 @@
     border-radius: 22px;
     background:
       url("../../../assets/levtech-hardware.svg") center 15% / auto 66% no-repeat,
-      radial-gradient(ellipse at 54% 45%, #172e52 0%, #0b111d 71%);
+      radial-gradient(ellipse at 54% 45%, #43240e 0%, #171717 71%);
     color: var(--lt-accent);
     font-size: 14px;
     font-weight: 700;
@@ -83,7 +83,7 @@
     height: 56px;
     margin-bottom: 24px;
     border-radius: 14px;
-    background-color: #172554;
+    background-color: #43240e;
     background-image: radial-gradient(circle, transparent 3px, var(--lt-accent) 3.5px 4.5px, transparent 5px 8px, var(--lt-accent) 8.5px 9.5px, transparent 10px);
   }
 

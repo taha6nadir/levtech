@@ -1,78 +1,78 @@
 
 /* Shared customer-facing pages — aligned with the LevTech account design. */
 .home-page .customer-page,.home-page .about-page{width:100%;max-width:1220px;margin:0 auto;padding:32px clamp(16px,4vw,40px) 70px;box-sizing:border-box;min-height:calc(100vh - 80px)}
-.home-page .customer-breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:10px;border:0;padding:0;margin:0 0 28px;color:#94a3b8;font-size:13px}
-.home-page .customer-breadcrumb a{color:#94a3b8;text-decoration:none}
-.home-page .customer-breadcrumb a:hover{color:#60a5fa}
-.home-page .customer-eyebrow{display:block;color:#60a5fa;font-size:11px;letter-spacing:1.6px;font-weight:700;margin-bottom:10px}
+.home-page .customer-breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:10px;border:0;padding:0;margin:0 0 28px;color:#a3a3a3;font-size:13px}
+.home-page .customer-breadcrumb a{color:#a3a3a3;text-decoration:none}
+.home-page .customer-breadcrumb a:hover{color:#fdba74}
+.home-page .customer-eyebrow{display:block;color:#fdba74;font-size:11px;letter-spacing:1.6px;font-weight:700;margin-bottom:10px}
 .home-page .customer-heading{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:0 0 28px}
-.home-page .customer-heading h1{font-size:clamp(30px,4vw,42px);letter-spacing:-1.4px;margin:0 0 8px;color:#f8fafc}
-.home-page .customer-heading p{color:#94a3b8;margin:0;font-size:15px}
+.home-page .customer-heading h1{font-size:clamp(30px,4vw,42px);letter-spacing:-1.4px;margin:0 0 8px;color:#fafafa}
+.home-page .customer-heading p{color:#a3a3a3;margin:0;font-size:15px}
 .home-page .customer-primary,.home-page .customer-secondary{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:600;line-height:1.4;text-decoration:none}
-.home-page .customer-primary{color:white;background:#2563eb;border:1px solid #2563eb}
-.home-page .customer-primary:hover{background:#1d4ed8}
-.home-page .customer-secondary{color:#e2e8f0;background:#111827;border:1px solid #344258}
-.home-page .customer-secondary:hover{border-color:#60a5fa;color:#93c5fd}
-.home-page .about-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:clamp(22px,4vw,48px);border:1px solid #263244;border-radius:22px;background:#111827}
+.home-page .customer-primary{color:white;background:#f97316;border:1px solid #f97316}
+.home-page .customer-primary:hover{background:#c2410c}
+.home-page .customer-secondary{color:#e5e5e5;background:#202020;border:1px solid #444444}
+.home-page .customer-secondary:hover{border-color:#fdba74;color:#fed7aa}
+.home-page .about-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:clamp(22px,4vw,48px);border:1px solid #383838;border-radius:22px;background:#202020}
 .home-page .about-intro h1{font-size:clamp(36px,5vw,66px);line-height:1.05;letter-spacing:-2px;margin:10px 0 20px}
-.home-page .about-intro h1 span{color:#60a5fa}
-.home-page .about-intro p,.home-page .about-project p{color:#94a3b8;line-height:1.8;font-size:16px;margin:0 0 24px}
-.home-page .about-art{min-height:300px;display:flex;flex-direction:column;justify-content:center;padding:22px;border-radius:16px;background:radial-gradient(ellipse at 55% 35%,#1e3a5f,#0d1320 72%);border:1px solid #344258}
+.home-page .about-intro h1 span{color:#fdba74}
+.home-page .about-intro p,.home-page .about-project p{color:#a3a3a3;line-height:1.8;font-size:16px;margin:0 0 24px}
+.home-page .about-art{min-height:300px;display:flex;flex-direction:column;justify-content:center;padding:22px;border-radius:16px;background:radial-gradient(ellipse at 55% 35%,#43240e,#171717 72%);border:1px solid #444444}
 .home-page .about-art img{display:block;width:100%;height:240px;object-fit:contain}
-.home-page .about-art small{display:block;color:#60a5fa;font-weight:700;font-size:11px;letter-spacing:1.6px}
+.home-page .about-art small{display:block;color:#fdba74;font-weight:700;font-size:11px;letter-spacing:1.6px}
 .home-page .about-art strong{display:block;font-size:25px;margin-top:5px}
 .home-page .about-features{margin:48px 0}
 .home-page .customer-section-heading h2,.home-page .about-project h2{font-size:clamp(24px,3vw,32px);margin:0 0 10px;letter-spacing:-.8px}
-.home-page .customer-section-heading p{color:#94a3b8;margin:0 0 22px}
+.home-page .customer-section-heading p{color:#a3a3a3;margin:0 0 22px}
 .home-page .about-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.home-page .about-feature-grid article{padding:24px;border:1px solid #263244;background:#111827;border-radius:16px}
-.home-page .about-icon,.home-page .customer-empty-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;color:#60a5fa;background:#172554}
+.home-page .about-feature-grid article{padding:24px;border:1px solid #383838;background:#202020;border-radius:16px}
+.home-page .about-icon,.home-page .customer-empty-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;color:#fdba74;background:#43240e}
 .home-page .about-icon svg,.home-page .customer-empty-icon svg{width:23px;height:23px}
 .home-page .about-feature-grid h3{margin:18px 0 8px;font-size:17px}
-.home-page .about-feature-grid p{margin:0;line-height:1.7;color:#94a3b8;font-size:14px}
-.home-page .about-project{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:30px;border:1px solid #263244;background:#111827;border-radius:16px}
+.home-page .about-feature-grid p{margin:0;line-height:1.7;color:#a3a3a3;font-size:14px}
+.home-page .about-project{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:30px;border:1px solid #383838;background:#202020;border-radius:16px}
 .home-page .about-project p{max-width:700px;margin:0}
 .home-page .about-project>a{flex-shrink:0}
-.home-page .customer-empty{padding:50px 20px;display:flex;align-items:center;flex-direction:column;text-align:center;background:#111827;border:1px solid #263244;border-radius:16px}
+.home-page .customer-empty{padding:50px 20px;display:flex;align-items:center;flex-direction:column;text-align:center;background:#202020;border:1px solid #383838;border-radius:16px}
 .home-page .customer-empty-icon{width:64px;height:64px;margin-bottom:20px}
 .home-page .customer-empty-icon svg{width:30px;height:30px}
 .home-page .customer-empty h2{font-size:23px;margin:0}
-.home-page .customer-empty p{color:#94a3b8;margin:12px 0 24px;max-width:420px}
+.home-page .customer-empty p{color:#a3a3a3;margin:12px 0 24px;max-width:420px}
 .home-page .cart-layout{grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);gap:22px;align-items:start}
 .home-page .cart-panel,.home-page .cart-summary{padding:22px;border-radius:16px}
-.home-page .cart-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #263244;padding-bottom:16px}
+.home-page .cart-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #383838;padding-bottom:16px}
 .home-page .cart-panel-heading h2,.home-page .cart-summary h2{font-size:20px}
-.home-page .cart-panel-heading h2 span{font-size:13px;color:#93c5fd;background:#172554;border-radius:6px;padding:4px 8px;margin-left:6px}
+.home-page .cart-panel-heading h2 span{font-size:13px;color:#fed7aa;background:#43240e;border-radius:6px;padding:4px 8px;margin-left:6px}
 .home-page .cart-text-button{background:transparent;border:0;padding:4px 0;color:#fca5a5;min-height:32px;font-size:13px}
 .home-page .cart-text-button:hover{background:transparent;color:#fff;text-decoration:underline}
 .home-page .cart-items{margin:0}
 .home-page .cart-items .cart-row{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:16px;align-items:start;padding:20px 0}
 .home-page .cart-items .cart-row:last-child{border-bottom:0;padding-bottom:0}
-.home-page .cart-image{width:90px;height:90px;display:grid;place-items:center;border-radius:10px;background:#f8fafc;overflow:hidden;padding:8px;color:#64748b}
+.home-page .cart-image{width:90px;height:90px;display:grid;place-items:center;border-radius:10px;background:#fafafa;overflow:hidden;padding:8px;color:#737373}
 .home-page .cart-image img{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;background:transparent}
 .home-page .cart-image svg{width:28px;height:28px}
-.home-page .cart-item-name{display:block;font-size:15px;font-weight:600;line-height:1.5;color:#f8fafc;overflow-wrap:anywhere}
+.home-page .cart-item-name{display:block;font-size:15px;font-weight:600;line-height:1.5;color:#fafafa;overflow-wrap:anywhere}
 .home-page .cart-item-details p{font-size:13px;margin:7px 0}
-.home-page .cart-quantity{display:inline-flex;align-items:center;border:1px solid #344258;border-radius:9px;background:#0d1320;margin-top:10px;overflow:hidden}
+.home-page .cart-quantity{display:inline-flex;align-items:center;border:1px solid #444444;border-radius:9px;background:#171717;margin-top:10px;overflow:hidden}
 .home-page .cart-quantity button{width:34px;height:34px;min-height:0;border:0;padding:0;border-radius:0;font-size:18px}
 .home-page .cart-quantity input{width:44px;height:34px;min-height:0;margin:0;padding:0;text-align:center;border:0;border-radius:0;appearance:textfield}
 .home-page .cart-quantity input::-webkit-inner-spin-button,.home-page .cart-quantity input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .home-page .cart-item-end{display:flex;align-items:flex-end;flex-direction:column;gap:14px}
 .home-page .cart-item-end strong{white-space:nowrap;font-size:16px}
-.home-page .cart-summary-line{display:flex;justify-content:space-between;gap:10px;color:#94a3b8;font-size:14px;margin-top:20px}
-.home-page .cart-summary-line strong{color:#f8fafc}
+.home-page .cart-summary-line{display:flex;justify-content:space-between;gap:10px;color:#a3a3a3;font-size:14px;margin-top:20px}
+.home-page .cart-summary-line strong{color:#fafafa}
 .home-page .cart-free{color:#86efac}
 .home-page .cart-summary .commerce-total{font-size:19px}
-.home-page .cart-demo-note{text-align:center;font-size:12px;color:#94a3b8}
+.home-page .cart-demo-note{text-align:center;font-size:12px;color:#a3a3a3}
 .home-page .customer-order-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.home-page .customer-order-card{background:#111827;border:1px solid #263244;border-radius:16px;padding:22px;min-width:0}
+.home-page .customer-order-card{background:#202020;border:1px solid #383838;border-radius:16px;padding:22px;min-width:0}
 .home-page .customer-order-top,.home-page .customer-order-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .home-page .customer-order-top h2{font-size:18px;margin:5px 0}
-.home-page .customer-order-top p,.home-page .customer-order-top small,.home-page .customer-order-bottom small{color:#94a3b8;font-size:13px;margin:0}
+.home-page .customer-order-top p,.home-page .customer-order-top small,.home-page .customer-order-bottom small{color:#a3a3a3;font-size:13px;margin:0}
 .home-page .customer-order-preview{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:20px 0}
-.home-page .customer-order-image{width:66px;height:66px;display:grid;place-items:center;background:#f8fafc;color:#64748b;padding:6px;border-radius:8px;overflow:hidden}
+.home-page .customer-order-image{width:66px;height:66px;display:grid;place-items:center;background:#fafafa;color:#737373;padding:6px;border-radius:8px;overflow:hidden}
 .home-page .customer-order-image img{width:100%;height:100%;object-fit:contain;background:transparent}
-.home-page .customer-order-bottom{padding-top:16px;border-top:1px solid #263244}
+.home-page .customer-order-bottom{padding-top:16px;border-top:1px solid #383838}
 .home-page .customer-order-bottom strong{display:block;margin-top:4px;font-size:18px}
 @media(max-width:850px){.home-page .about-hero,.home-page .cart-layout,.home-page .customer-order-grid{grid-template-columns:1fr}.home-page .about-feature-grid{grid-template-columns:1fr}.home-page .about-project{flex-direction:column;align-items:flex-start}.home-page .about-art img{height:180px}}
 @media(max-width:480px){.home-page .cart-panel,.home-page .cart-summary,.home-page .customer-order-card{padding:16px}.home-page .cart-items .cart-row{grid-template-columns:64px minmax(0,1fr);gap:12px}.home-page .cart-image{width:64px;height:64px}.home-page .cart-item-end{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between}.home-page .about-hero{gap:20px}.home-page .customer-heading .customer-secondary{width:100%}}
