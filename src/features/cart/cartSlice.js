@@ -30,15 +30,19 @@ const cartSlice = createSlice({
     },
     reducers: {
         addToCart: (state, action) => {
-            const { productId, quantity = 1, productName, unitPrice, image, stock } = action.payload;
+            const { productId, quantity = 1, productName, unitPrice, image, stock, slug } = action.payload;
             const amount = wholeQuantity(quantity);
             const existingItem = state.items.find((item) => item.productId === productId);
 
             if (existingItem) {
                 existingItem.quantity += amount;
+                if (slug) existingItem.slug = slug;
+                if (unitPrice != null) existingItem.unitPrice = Number(unitPrice);
+                if (stock != null) existingItem.stock = Number(stock);
             } else {
                 state.items.push({
                     productId,
+                    slug: slug || productId,
                     productName: productName ?? "Product",
                     unitPrice: unitPrice != null && Number.isFinite(Number(unitPrice)) ? Number(unitPrice) : null,
                     image: image ?? "",

@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { selectCommerceProducts } from "../../products/commerceSelectors";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { clearCart, formatPrice, selectCartItems } from "../cartSlice";
@@ -8,7 +9,7 @@ import { placeOrder } from "../../orders/ordersSlice";
 export default function Checkout() {
   const user = useSelector((state) => state.users.users.find((entry) => entry.id === state.auth.user?.id));
   const savedItems = useSelector(selectCartItems);
-  const products = useSelector((state) => state.products?.products);
+  const products = useSelector(selectCommerceProducts);
   const items = resolveCartItems(savedItems, products);
   const dispatch = useDispatch();
   const navigate = useNavigate();

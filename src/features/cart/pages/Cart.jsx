@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { selectCommerceProducts } from "../../products/commerceSelectors";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { clearCart, formatPrice, removeFromCart, selectCartItems, updateQuantity } from "../cartSlice";
@@ -6,7 +7,7 @@ import { cartTotal, getCartError, resolveCartItems } from "../cartHelpers";
 
 export default function Cart() {
   const savedItems = useSelector(selectCartItems);
-  const products = useSelector((state) => state.products?.products);
+  const products = useSelector(selectCommerceProducts);
   const dispatch = useDispatch();
   const [error, setError] = useState("");
   const items = resolveCartItems(savedItems, products);
@@ -30,7 +31,7 @@ export default function Cart() {
             <ul className="commerce-items">{items.map((item) => (
               <li key={item.productId}>
                 {item.image && <img src={item.image} alt="" width="80" height="80" />}
-                <div><Link to={`/products/${item.productId}`}>{item.productName}</Link><p>{formatPrice(item.unitPrice)} each</p>
+                <div><Link to={`/products/${encodeURIComponent(item.slug || item.productId)}`}>{item.productName}</Link><p>{formatPrice(item.unitPrice)} each</p>
                   <label>Quantity
                     <input aria-label={`Quantity for ${item.productName}`} type="number" min="1" step="1" max={item.stock ?? undefined} value={item.quantity} onChange={(event) => changeQuantity(item, event.target.value)} />
                   </label>

@@ -1,0 +1,32 @@
+/* Shared LevTech account-page design tokens, applied without changing the account layouts. */
+:root{--bg:#080b12;--panel:#111827;--line:#263244;--muted:#94a3b8;--white:#f8fafc;--red:#60a5fa;--green:#22c55e;--primary:#2563eb;--input:#0d1320}
+body{background:var(--bg);color:var(--white);font-family:Inter,"Segoe UI",system-ui,sans-serif}
+.home-page{background:#080b12;background-image:none;font-family:inherit;color-scheme:dark}
+.home-page .site-header{background:#080b12;border:0;border-bottom:1px solid #263244;gap:clamp(12px,2vw,28px);height:auto;min-height:80px;flex-wrap:wrap;padding:16px clamp(16px,4vw,64px)}
+.home-page .brand{color:#f8fafc;letter-spacing:1px}
+.home-page :is(.main-nav a,.header-actions,.hero-copy,.product-retailer,.products-result-meta,.admin-note){color:#94a3b8}
+.home-page :is(.header-search,.hero-search,.products-search,.products-filter-field,.products-price-filter,.admin-category-field select,.auth-field input,.auth-field select,.admin-price){background:#0d1320;border:1px solid #344258;color:#f8fafc;border-radius:10px}
+.home-page :is(.product-card,.category-card,.products-message,.product-detail-card,.product-detail-section,.admin-table-wrap,.admin-hidden li,.admin-preview-card,.auth-modal,.auth-modal.admin-form){background:#111827;border:1px solid #263244;border-radius:16px;color:#f8fafc}
+.home-page :is(.product-media,.product-detail-media,.admin-preview-media){background:#0d1320;border-color:#263244}
+.home-page :is(.product-card:hover,.category-card:hover,.product-card:focus-within){border-color:#60a5fa}
+.home-page :is(.product-cta,.product-detail-cart,.admin-primary,.hero-search button,.products-search button,.products-message button,.products-message a,.sign-in,.products-more button,.liked-login){background:#2563eb!important;color:#fff!important;border:1px solid #2563eb!important;border-radius:10px;min-height:42px;cursor:pointer}
+.home-page :is(.product-cta,.product-detail-cart,.admin-primary,.sign-in):hover:not(:disabled){background:#1d4ed8!important}
+.home-page button:disabled{opacity:.5;cursor:not-allowed}
+.home-page :is(.product-like,.product-detail-like,.admin-ghost,.admin-row-actions button,.admin-hidden button,.pagination-page,.pagination-arrow,.products-sort button,.clear-filters){background:#1e293b;color:#f8fafc;border:1px solid #344258;border-radius:10px}
+.home-page :is(.products-sort button.selected,.pagination-page.active,.product-like.is-liked,.product-detail-like.is-liked){background:#172554;color:#60a5fa;border-color:#60a5fa}
+.home-page :is(.admin-row-actions button.is-danger,.stock.out,.product-detail-stock.out){color:#ef4444}
+.home-page :is(.product-brand,.product-category,.eyebrow){color:#60a5fa}
+.home-page .hero{min-height:380px;background:radial-gradient(ellipse at 50% 45%,#172e52 0%,#080b12 72%);padding:64px 20px 40px}
+.home-page .hero h1 span{background:none;color:#60a5fa}
+.home-page .hero>a{display:inline-block;background:#2563eb;color:#fff;padding:13px 24px;border-radius:10px;text-decoration:none;font-weight:600}
+.home-page .category-grid{gap:16px}
+.home-page .category-card{padding:20px}
+.home-page .header-icon{color:#94a3b8}
+.home-page .header-count{background:#2563eb;color:#fff}
+.home-page .account-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.home-page .account-links a{color:#94a3b8;text-decoration:none;font-size:14px}
+.home-page :is(a,button,input,select):focus-visible{outline:2px solid #60a5fa;outline-offset:3px}
+.home-page .product-card.skeleton{background:linear-gradient(100deg,#111827 30%,#1e293b 50%,#111827 70%);background-size:220% 100%}
+.home-page .admin-table :is(th,td){border-color:#263244}
+.home-page .admin-form-head,.home-page .admin-form-actions{border-color:#263244}
+@media(max-width:780px){.home-page .site-header .header-search{order:5;max-width:none;flex-basis:100%}.home-page .site-header .main-nav{gap:12px}.home-page .product-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}.home-page .hero h1{font-size:clamp(36px,8vw,64px);letter-spacing:-1px}}

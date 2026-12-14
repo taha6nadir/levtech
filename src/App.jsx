@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Link, Route, Routes } from 'react-router-dom';
 import './styles/home.css';
 import './styles/products.css';
+import './styles/levtech-theme.css';
 import Header from './components/layout/Header';
 import NotFound from './components/common/NotFound';
 import HomePage from './features/categories/pages/HomePage';

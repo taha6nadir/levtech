@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Icon } from '../../../components/ui/Icons';
 import { selectIsFavorite, toggleFavorite } from '../../favorites/favoritesSlice';
 import { useAuth } from '../../auth/AuthContext';
+import useAddProduct from '../../cart/useAddProduct';
 import { productKey } from '../knownProducts';
 
 const money = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
@@ -33,6 +34,7 @@ function favoriteSnapshot(product) {
 
 export default function ProductCard({ product }) {
   const dispatch = useDispatch();
+  const { canAdd, add } = useAddProduct(product);
   const navigate = useNavigate();
   const { isLoggedIn, openLogin } = useAuth();
   const favorite = useSelector(selectIsFavorite(product.id));
@@ -100,10 +102,11 @@ export default function ProductCard({ product }) {
         <button
           type="button"
           className="product-cta"
-          title="Cart coming soon"
-          onClick={(event) => event.stopPropagation()}
+          disabled={!canAdd}
+          title={canAdd ? "Add to cart" : "Unavailable"}
+          onClick={(event) => { event.stopPropagation(); add(); }}
         >
-          Add to cart
+          {canAdd ? 'Add to cart' : 'Unavailable'}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.5L21 7H6" /></svg>
         </button>
       </div>

@@ -7,6 +7,7 @@ import { selectCatalog } from '../../admin/catalogSlice';
 import { isLocalProduct } from '../../admin/catalog';
 import { fetchProductBySlug } from '../../../services/api';
 import { selectIsFavorite, toggleFavorite } from '../../favorites/favoritesSlice';
+import useAddProduct from '../../cart/useAddProduct';
 import { useAuth } from '../../auth/AuthContext';
 import { getKnownProduct, productKey, rememberProduct } from '../knownProducts';
 import { categoryLabelBySlug } from '../../categories/data/categories';
@@ -56,7 +57,8 @@ function formatReleaseDate(value) {
 }
 
 export default function ProductDetailPage() {
-  const { slug: key = '' } = useParams();
+  const { slug, id } = useParams();
+  const key = slug || id || '';
   const location = useLocation();
   const stateProduct = location.state?.product || null;
   const dispatch = useDispatch();
@@ -64,6 +66,7 @@ export default function ProductDetailPage() {
   const catalog = useSelector(selectCatalog);
 
   const [product, setProduct] = useState(null);
+  const { canAdd, add } = useAddProduct(product);
   const [status, setStatus] = useState('loading'); // loading | ready | missing | failed
   const [error, setError] = useState(null);
   const [reloadKey, setReloadKey] = useState(0);
@@ -243,8 +246,8 @@ export default function ProductDetailPage() {
               {liked ? 'Liked' : 'Like'}
             </button>
 
-            <button type="button" className="product-detail-cart" title="Cart coming soon">
-              Add to cart
+            <button type="button" className="product-detail-cart" disabled={!canAdd} onClick={add} title={canAdd ? "Add to cart" : "Unavailable"}>
+              {canAdd ? 'Add to cart' : 'Unavailable'}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.5L21 7H6" /></svg>
             </button>
           </div>
