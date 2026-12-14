@@ -179,6 +179,7 @@ export default function ProductDetailPage() {
   ].filter(([, value]) => value);
 
   const toggleLike = () => {
+    if (isAdmin) return;
     if (!isLoggedIn) {
       openLogin();
       return;
@@ -234,7 +235,7 @@ export default function ProductDetailPage() {
           )}
 
           <div className="product-detail-actions">
-            <button
+            {!isAdmin && <button
               type="button"
               className={`product-detail-like${liked ? ' is-liked' : ''}`}
               onClick={toggleLike}
@@ -244,7 +245,7 @@ export default function ProductDetailPage() {
             >
               <Icon name="heart" />
               {liked ? 'Liked' : 'Like'}
-            </button>
+            </button>}
 
             {!isAdmin && <button type="button" className="product-detail-cart" disabled={!canAdd} onClick={add} title={canAdd ? "Add to cart" : "Unavailable"}>
               {canAdd ? 'Add to cart' : 'Unavailable'}

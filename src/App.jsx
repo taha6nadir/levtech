@@ -51,7 +51,7 @@ function AdminDashboard() {
     <div className="admin-dashboard-grid"><section className="admin-panel"><h2>Recent orders</h2>{orders.length?orders.slice(0,5).map(o=><Link className="admin-recent-row" key={o.id} to={'/admin/orders/'+o.id}><span>#{o.id.slice(0,8).toUpperCase()}<small>{o.status}</small></span><strong>£{Number(o.totalAmount||0).toFixed(2)}</strong></Link>):<p className="admin-empty-state">No orders yet. Customer orders will appear here.</p>}<Link className="admin-panel-link" to="/admin/orders">View all orders →</Link></section>
     <section className="admin-panel"><h2>Catalogue activity</h2><div className="admin-recent-row"><span>Locally added products</span><strong>{catalog.created.length}</strong></div><div className="admin-recent-row"><span>Modified API products</span><strong>{Object.keys(catalog.edits).length}</strong></div><div className="admin-recent-row"><span>Hidden products</span><strong>{catalog.deleted.length}</strong></div><Link className="admin-panel-link" to="/admin/products">Open catalogue →</Link></section></div></main>;
 }
-function NonAdminCart(){
+function NonAdminShopActions(){
   const isAdmin=useSelector(s=>s.users.users.some(u=>u.id===s.auth.user?.id && u.isActive && u.role==='admin'));
   return isAdmin?<Navigate to="/admin" replace/>:<Outlet/>;
 }
@@ -65,9 +65,9 @@ export default function App() {
     <Route path="/category/:slug" element={<Shop><CategoryPage/></Shop>}/>
     <Route path="/products/:id" element={<Shop><ProductDetailPage/></Shop>}/>
     <Route path="/product/:slug" element={<Shop><ProductDetailPage/></Shop>}/>
-    <Route path="/liked" element={<Shop><LikedPage/></Shop>}/>
+    <Route element={<NonAdminShopActions/>}><Route path="/liked" element={<Shop><LikedPage/></Shop>}/></Route>
     <Route path="/about" element={<Shop><About/></Shop>}/>
-    <Route element={<NonAdminCart/>}><Route path="/cart" element={<Shop><Cart/></Shop>}/></Route>
+    <Route element={<NonAdminShopActions/>}><Route path="/cart" element={<Shop><Cart/></Shop>}/></Route>
     <Route path="/login" element={<Login/>}/>
     <Route path="/register" element={<Register/>}/>
     <Route path="/forgot-password" element={<ForgotPassword/>}/>

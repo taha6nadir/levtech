@@ -21,7 +21,7 @@ export default function Header() {
       <Icon name="search"/><input aria-label="Search hardware" placeholder="Search hardware..." value={searchTerm} onChange={e=>setSearchTerm(e.target.value)}/>
     </form>
     <div className="header-actions">
-      <Link className="header-icon" to="/liked" aria-label={'Liked products ('+favoriteCount+')'}><Icon name="heart"/></Link>
+      {!isAdmin && <Link className="header-icon" to="/liked" aria-label={'Liked products ('+favoriteCount+')'}><Icon name="heart"/></Link>}
       {!isAdmin && <Link className="header-icon" to="/cart" aria-label={'Cart ('+cartCount+')'}><Icon name="cart"/>{cartCount > 0 && <span className="header-count">{cartCount}</span>}</Link>}
     </div>
     {isLoggedIn ? <div className="account-links"><Link to="/profile">Profile</Link>{!isAdmin && <Link to="/my-orders">Orders</Link>}<button type="button" className="sign-in" onClick={logout}>Sign out</button></div> : <button type="button" className="sign-in" onClick={openLogin}><Icon name="user"/>Sign in</button>}

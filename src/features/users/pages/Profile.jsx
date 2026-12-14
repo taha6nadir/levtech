@@ -116,7 +116,7 @@ export default function Profile() {
           <h2>Account</h2>
           <Link className="account-active" to="/profile" aria-current="page"><Icon name="user"/>Personal information</Link>
           {user.role !== "admin" && <Link to="/my-orders"><Icon name="cart"/>My orders <span>{orderCount}</span></Link>}
-          <Link to="/liked"><Icon name="heart"/>Favorites</Link>
+          {user.role !== "admin" && <Link to="/liked"><Icon name="heart"/>Favorites</Link>}
           {user.role === 'admin' && <Link to="/admin">Admin dashboard</Link>}
           <button type="button" onClick={logout}>Sign out</button>
         </aside>

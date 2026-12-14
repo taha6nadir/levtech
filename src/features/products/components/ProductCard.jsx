@@ -58,6 +58,7 @@ export default function ProductCard({ product }) {
   const toggleLike = (event) => {
     // Liking must not open the product page.
     event.stopPropagation();
+    if (isAdmin) return;
     if (!isLoggedIn) {
       openLogin();
       return;
@@ -71,7 +72,7 @@ export default function ProductCard({ product }) {
         {image ? <img src={image} alt={title} loading="lazy" /> : <span className="product-media-empty">No image available</span>}
       </Link>
 
-            <button
+            {!isAdmin && <button
               type="button"
               className={`product-like${liked ? ' is-liked' : ''}`}
               onClick={toggleLike}
@@ -80,7 +81,7 @@ export default function ProductCard({ product }) {
               title={isLoggedIn ? (liked ? 'Remove from liked' : 'Add to liked') : 'Sign in to like'}
             >
               <Icon name="heart" />
-            </button>
+            </button>}
       <div className="product-body">
         <span className="product-category">{categoryName}</span>
         <h3 className="product-name">
