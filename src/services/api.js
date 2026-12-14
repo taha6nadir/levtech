@@ -1,5 +1,6 @@
 import axios from 'axios';
-const api = axios.create({baseURL:process.env.REACT_APP_API_BASE || '',timeout:20000});
+const isGitHubPages = typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io');
+const api = axios.create({baseURL:process.env.REACT_APP_API_BASE || (isGitHubPages ? 'https://vantaspec.com' : ''),timeout:20000});
 function checked(data) {
   if (!data || typeof data === 'string') throw new Error('The VantaSpec API proxy returned an invalid response.');
   return data;
@@ -21,7 +22,7 @@ export async function fetchProductBySlug(slug,{signal}={}) {
   const wanted=String(slug||'').trim();
   if(!wanted) return null;
   try {
-    const data=checked((await api.get('/api/products/'+encodeURIComponent(wanted),{signal})).data);
+    const data=checked((await api.get(isGitHubPages ? '/api/mobile/product' : '/api/products/'+encodeURIComponent(wanted),{signal,...(isGitHubPages?{params:{slug:wanted}}:{})})).data);
     const p=data.product||data;
     if(p && (String(p.id)===wanted || p.slug===wanted)) return p;
   } catch(e) {
