@@ -61,7 +61,7 @@ export default function App() {
       <Route path="/checkout" element={<Checkout/>}/>
       <Route path="/my-orders" element={<MyOrders/>}/>
       <Route path="/my-orders/:id" element={<OrderDetails/>}/>
-      <Route path="/profile" element={<Profile/>}/>
+      <Route path="/profile" element={<Shop><Profile/></Shop>}/>
     </Route>
     <Route element={<ProtectedRoute role="admin"/>}>
       <Route path="/admin" element={<AdminDashboard/>}/>
