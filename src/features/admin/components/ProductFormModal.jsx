@@ -111,7 +111,7 @@ export default function ProductFormModal({ product, defaultCategory = 'cpus', on
 
         <div className="admin-form-head">
           <span className="auth-badge">{product ? 'Edit product' : 'New product'}</span>
-          <h2 id="product-form-title">{product ? 'Edit CPU' : 'Add a CPU'}</h2>
+          <h2 id="product-form-title">{product ? 'Edit product' : 'Add a product'}</h2>
           <p>Changes are stored locally in this browser. The API stays read-only.</p>
         </div>
 

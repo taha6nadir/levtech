@@ -16,6 +16,7 @@ import {
   selectProducts,
   selectProductsStatus,
   selectProductsTotalPages,
+  selectProductsTotal,
 } from '../../products/productsSlice';
 import { removeFavorite } from '../../favorites/favoritesSlice';
 import { selectCategories } from '../../categories/categoriesSlice';
@@ -42,21 +43,25 @@ export default function AdminProductsPage() {
   const status = useSelector(selectProductsStatus);
   const categories = useSelector(selectCategories);
   const totalPages = useSelector(selectProductsTotalPages);
+  const total = useSelector(selectProductsTotal);
+  const [search,setSearch]=useState('');
+  const [queryText,setQueryText]=useState('');
+  const [confirmation,setConfirmation]=useState(null);
   const [page,setPage] = useState(1);
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [category, setCategory] = useState('');
 
   useEffect(() => {
-    const query = { category, page, limit: ADMIN_LIMIT };
+    const query = { category, page, limit: ADMIN_LIMIT, q:queryText };
     dispatch(viewPage(query));
     const request=dispatch(fetchCategoryProducts(query));
     return ()=>request.abort();
-  }, [dispatch, category, page]);
+  }, [dispatch, category, page, queryText]);
 
   const products = useMemo(
-    () => applyCatalog(apiProducts, catalog, { category, page }),
-    [apiProducts, catalog, category, page]
+    () => applyCatalog(apiProducts, catalog, { category, page, q:queryText }),
+    [apiProducts, catalog, category, page, queryText]
   );
 
   const openCreate = () => {
@@ -80,46 +85,21 @@ export default function AdminProductsPage() {
     setFormOpen(false);
   };
 
-  const removeProduct = (product) => {
-    const label = product.displayName || product.name || 'this product';
-    if (!window.confirm(`Delete "${label}"? It will be removed from the store and your liked products.`)) return;
-    dispatch(deleteProduct(product));
-    dispatch(removeFavorite(product.id));
-  };
-
-  const resetAll = () => {
-    if (!window.confirm('Reset every local product change? Created products will be removed and edits/deletions undone.')) return;
-    dispatch(resetCatalog());
-  };
-
+  const removeProduct = product => setConfirmation({title:'Remove product?',message:product.displayName||product.name,action:()=>{dispatch(deleteProduct(product));dispatch(removeFavorite(product.id));}});
+  const resetAll = () => setConfirmation({title:'Reset demo catalogue?',message:'All locally added, edited and hidden products will be reset.',action:()=>{dispatch(resetCatalog());}});
+  const categoryNames=Object.fromEntries(categories.map(c=>[c.slug,c.name]));
   return (
-    <section className="products-page admin-page">
-      <div className="admin-heading">
-        <div>
-          <h1>Admin products</h1>
-          <p>Create, edit and delete catalogue products. Changes are saved locally in this browser.</p>
-        </div>
-        <div className="admin-actions">
-          <label className="admin-category-field">
-            <span>Category</span>
-            <select value={category} onChange={(event) => {setCategory(event.target.value);setPage(1);}}>
-              <option value="">All categories</option>{categories.map(c => <option key={c.id} value={c.slug}>{c.name}</option>)}
-            </select>
-          </label>
-          <button type="button" className="admin-primary" onClick={openCreate}>Add product</button>
-          <button type="button" className="admin-ghost" onClick={resetAll}>Reset demo catalog</button>
-        </div>
-      </div>
-
-      <p className="admin-note">
-        The API is read-only, so edits and deletions are stored as local overrides. Showing {ADMIN_LIMIT} products per API page.
-      </p>
+    <section className="products-page admin-page inventory-page">
+      <header className="inventory-heading"><div><span className="admin-kicker">CATALOGUE MANAGEMENT</span><h1>Products</h1><p>Browse and manage the LevTech inventory.</p></div><button className="admin-primary" type="button" onClick={openCreate}>+ Add product</button></header>
+      <div className="inventory-stats"><div><span>API results</span><strong>{status==='ready'?total.toLocaleString('en-GB'):'—'}</strong></div><div><span>Locally created</span><strong>{catalog.created.length}</strong></div><div><span>Modified</span><strong>{Object.keys(catalog.edits).length}</strong></div><div><span>Hidden</span><strong>{catalog.deleted.length}</strong></div></div>
+      <div className="inventory-toolbar"><form onSubmit={e=>{e.preventDefault();setPage(1);setQueryText(search.trim());}}><label htmlFor="inventory-search">Search products</label><div><input id="inventory-search" type="search" placeholder="Product name or brand…" value={search} onChange={e=>setSearch(e.target.value)}/><button className="admin-primary" type="submit">Search</button>{queryText&&<button className="admin-ghost" type="button" onClick={()=>{setSearch('');setQueryText('');setPage(1);}}>Clear</button>}</div></form><label className="admin-category-field"><span>Category</span><select value={category} onChange={e=>{setCategory(e.target.value);setPage(1);}}><option value="">All categories</option>{categories.map(c=><option key={c.id} value={c.slug}>{c.name}</option>)}</select></label><button className="admin-ghost" type="button" onClick={resetAll}>Reset demo</button></div>
+      <p className="admin-note">Catalogue data from VantaSpec. Changes are saved locally for this TP.</p>
 
       {(status === 'loading' || status === 'idle') && <div className="admin-table-skeleton" aria-busy="true" />}
       {status === 'failed' && (
         <div className="products-message">
           <h2>Couldn&apos;t load products</h2>
-          <p>Check the API proxy and try again.</p>
+          <p>Check the API connection and try again.</p><button type="button" onClick={()=>dispatch(fetchCategoryProducts({category,page,limit:ADMIN_LIMIT,q:queryText,force:true}))}>Retry</button>
         </div>
       )}
 
@@ -129,9 +109,9 @@ export default function AdminProductsPage() {
             <thead>
               <tr>
                 <th>Product</th>
-                <th>Brand</th>
+                <th>Category</th>
                 <th>Price</th>
-                <th>Status</th>
+                <th>Source</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -142,18 +122,18 @@ export default function AdminProductsPage() {
                 const edited = !local && Boolean(catalog.edits[product.id]);
                 return (
                   <tr key={product.id}>
-                    <td><span className="admin-product-name">{product.displayName || product.name}</span></td>
-                    <td>{product.brand || '—'}</td>
-                    <td>{price === null ? '—' : money.format(price)}</td>
+                    <td><div className="inventory-product"><div className="inventory-thumb">{(product.imageUrl||product.officialImage)?<img src={product.imageUrl||product.officialImage} alt="" loading="lazy" onError={e=>{e.currentTarget.style.visibility='hidden';}}/>:<span>—</span>}</div><div><span className="admin-product-name" title={product.displayName||product.name}>{product.displayName||product.name}</span><small>{product.brand||'Unknown brand'}</small></div></div></td>
+                    <td>{categoryNames[product.category?.slug]||product.category?.name||'—'}</td>
+                    <td className="inventory-price">{price === null ? '—' : money.format(price)}</td>
                     <td>
                       <span className={`admin-badge${local ? ' is-local' : edited ? ' is-edited' : ''}`}>
                         {local ? 'Local' : edited ? 'Edited' : 'API'}
                       </span>
                     </td>
-                    <td className="admin-row-actions">
+                    <td><div className="admin-row-actions">
                       <button type="button" onClick={() => openEdit(product)}>Edit</button>
                       <button type="button" className="is-danger" onClick={() => removeProduct(product)}>Delete</button>
-                    </td>
+                    </div></td>
                   </tr>
                 );
               })}
@@ -180,6 +160,7 @@ export default function AdminProductsPage() {
         </div>
       )}
 
+      {confirmation && <div className="inventory-dialog-backdrop" onClick={()=>setConfirmation(null)}><section className="inventory-dialog" role="alertdialog" aria-modal="true" aria-labelledby="inventory-confirm-title" onClick={e=>e.stopPropagation()}><h2 id="inventory-confirm-title">{confirmation.title}</h2><p>{confirmation.message}</p><div><button className="admin-ghost" type="button" autoFocus onClick={()=>setConfirmation(null)}>Cancel</button><button className="inventory-danger" type="button" onClick={()=>{confirmation.action();setConfirmation(null);}}>Confirm</button></div></section></div>}
       {formOpen && <ProductFormModal product={editing} defaultCategory={category} onClose={closeForm} onSubmit={saveProduct} />}
     </section>
   );
