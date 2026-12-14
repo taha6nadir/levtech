@@ -5,8 +5,12 @@
       "destination": "/api/vantaspec?path=categories"
     },
     {
-      "source": "/api/products/:slug",
-      "destination": "/api/vantaspec?path=products/:slug"
+      "source": "/api/products/search",
+      "destination": "/api/vantaspec?path=products/search"
+    },
+    {
+      "source": "/api/mobile/product",
+      "destination": "/api/vantaspec?path=mobile/product"
     },
     {
       "source": "/((?!api/).*)",
