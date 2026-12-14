@@ -1,6 +1,6 @@
 import axios from 'axios';
-const isGitHubPages = typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io');
-const api = axios.create({baseURL:process.env.REACT_APP_API_BASE || (isGitHubPages ? 'https://vantaspec.com' : ''),timeout:20000});
+const isGitHubPages = process.env.NODE_ENV === 'production' && window.location.hostname.endsWith('.github.io');
+const api = axios.create({baseURL:isGitHubPages ? 'https://vantaspec.com' : (process.env.REACT_APP_API_BASE || ''),timeout:20000});
 function checked(data) {
   if (!data || typeof data === 'string') throw new Error('The VantaSpec API proxy returned an invalid response.');
   return data;
