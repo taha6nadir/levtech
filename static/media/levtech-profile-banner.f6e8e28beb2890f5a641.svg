@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 150" preserveAspectRatio="xMaxYMid slice">
+  <defs>
+    <linearGradient id="blue">
+      <stop stop-color="#13203B"/>
+      <stop offset="1" stop-color="#1E396A"/>
+    </linearGradient>
+    <pattern id="lines" width="42" height="42" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <path d="M0 0v42" stroke="#60A5FA" stroke-opacity=".19"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="150" fill="url(#blue)"/>
+  <rect width="1000" height="150" fill="url(#lines)"/>
+  <text x="960" y="97" text-anchor="end" fill="#60A5FA" fill-opacity=".30" font-family="Arial, sans-serif" font-weight="700" font-size="59" letter-spacing="4">LEVTECH</text>
+</svg>
