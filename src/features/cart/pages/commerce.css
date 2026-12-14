@@ -1,5 +1,5 @@
 /* Shared only by Developer 3's cart, category and order pages. */
-@scope (#root:has(> main[data-commerce]), .home-page > main[data-commerce]) {
+@scope (#root:has(> main[data-commerce]), .home-page > main[data-commerce], .admin-content > main[data-commerce]) {
   :scope {
     --lt-background: #080b12;
     --lt-surface: #111827;

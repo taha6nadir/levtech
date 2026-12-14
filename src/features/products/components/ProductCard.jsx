@@ -34,7 +34,7 @@ function favoriteSnapshot(product) {
 
 export default function ProductCard({ product }) {
   const dispatch = useDispatch();
-  const { canAdd, add } = useAddProduct(product);
+  const { canAdd, add, isAdmin } = useAddProduct(product);
   const navigate = useNavigate();
   const { isLoggedIn, openLogin } = useAuth();
   const favorite = useSelector(selectIsFavorite(product.id));
@@ -97,7 +97,7 @@ export default function ProductCard({ product }) {
 
         </div>
 
-        <button
+        {!isAdmin && <button
           type="button"
           className="product-cta"
           disabled={!canAdd}
@@ -106,7 +106,7 @@ export default function ProductCard({ product }) {
         >
           {canAdd ? 'Add to cart' : 'Unavailable'}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.5L21 7H6" /></svg>
-        </button>
+        </button>}
       </div>
     </article>
   );

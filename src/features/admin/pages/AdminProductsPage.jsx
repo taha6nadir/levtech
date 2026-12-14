@@ -92,7 +92,7 @@ export default function AdminProductsPage() {
       <div className="admin-heading">
         <div>
           <h1>Admin products</h1>
-          <p>Create, edit and delete CPUs. Changes are saved locally in this browser.</p>
+          <p>Create, edit and delete catalogue products. Changes are saved locally in this browser.</p>
         </div>
         <div className="admin-actions">
           <label className="admin-category-field">

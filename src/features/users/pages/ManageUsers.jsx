@@ -141,8 +141,8 @@ export default function ManageUsers() {
   }
 
   return (
-    <main>
-      <h1>Manage Users</h1>
+    <main className="admin-users-page" data-commerce>
+      <header className="admin-page-heading"><div><span className="admin-kicker">ACCOUNTS</span><h1>Manage users</h1><p>Manage customer accounts, roles and account access.</p></div></header>
       <p>
         <label>
           Search users{" "}
