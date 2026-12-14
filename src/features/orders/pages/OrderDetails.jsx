@@ -29,7 +29,7 @@ export function OrderDetailPage({ admin = false }) {
   }
 
   return (
-    <main data-commerce id={admin ? "admin-order-details" : "order-details"}>
+    <main data-commerce className={admin ? undefined : "customer-page"} id={admin ? "admin-order-details" : "order-details"}>
       {admin ? <AdminNavigation /> : <nav aria-label="Order navigation"><Link to={back}>Back to orders</Link><Link to="/products">Continue shopping</Link></nav>}
       <header><h1>Order details</h1><p className="commerce-order-id">{order.id}</p></header>
       {!admin && location.state?.orderPlaced && <p role="status">Order placed. Thank you for shopping with LevTech.</p>}

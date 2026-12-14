@@ -1,5 +1,5 @@
 /* Shared only by Developer 3's cart, category and order pages. */
-@scope (#root:has(> main[data-commerce])) {
+@scope (#root:has(> main[data-commerce]), .home-page > main[data-commerce]) {
   :scope {
     --lt-background: #080b12;
     --lt-surface: #111827;
@@ -20,7 +20,7 @@
     font: 400 16px / 1.5 Inter, "Segoe UI", system-ui, sans-serif;
   }
 
-  main {
+  :scope:is(main), main {
     box-sizing: border-box;
     max-width: 1240px;
     margin-inline: auto;

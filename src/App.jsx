@@ -4,6 +4,8 @@ import { Link, Route, Routes } from 'react-router-dom';
 import './styles/home.css';
 import './styles/products.css';
 import './styles/levtech-theme.css';
+import './styles/customer-pages.css';
+import About from './components/common/About';
 import Header from './components/layout/Header';
 import NotFound from './components/common/NotFound';
 import HomePage from './features/categories/pages/HomePage';
@@ -31,9 +33,6 @@ import { loadCategories } from './features/categories/categoriesSlice';
 function Shop({ children }) {
   return <div className="home-page"><Header />{children}</div>;
 }
-function About() {
-  return <section className="products-page"><h1>About LevTech</h1><p>Discover computer hardware and gaming accessories with product information and retailer prices from VantaSpec. Browse, compare and build a shopping cart. Checkout is a school-project simulation, not a real purchase.</p><Link to="/products">Explore products</Link></section>;
-}
 function AdminDashboard() {
   const orders = useSelector(state => state.orders.orders);
   const users = useSelector(state => state.users.users);
@@ -53,14 +52,14 @@ export default function App() {
     <Route path="/product/:slug" element={<Shop><ProductDetailPage/></Shop>}/>
     <Route path="/liked" element={<Shop><LikedPage/></Shop>}/>
     <Route path="/about" element={<Shop><About/></Shop>}/>
-    <Route path="/cart" element={<Cart/>}/>
+    <Route path="/cart" element={<Shop><Cart/></Shop>}/>
     <Route path="/login" element={<Login/>}/>
     <Route path="/register" element={<Register/>}/>
     <Route path="/forgot-password" element={<ForgotPassword/>}/>
     <Route element={<ProtectedRoute/>}>
-      <Route path="/checkout" element={<Checkout/>}/>
-      <Route path="/my-orders" element={<MyOrders/>}/>
-      <Route path="/my-orders/:id" element={<OrderDetails/>}/>
+      <Route path="/checkout" element={<Shop><Checkout/></Shop>}/>
+      <Route path="/my-orders" element={<Shop><MyOrders/></Shop>}/>
+      <Route path="/my-orders/:id" element={<Shop><OrderDetails/></Shop>}/>
       <Route path="/profile" element={<Shop><Profile/></Shop>}/>
     </Route>
     <Route element={<ProtectedRoute role="admin"/>}>
