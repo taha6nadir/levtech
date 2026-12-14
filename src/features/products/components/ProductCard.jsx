@@ -71,6 +71,16 @@ export default function ProductCard({ product }) {
         {image ? <img src={image} alt={title} loading="lazy" /> : <span className="product-media-empty">No image available</span>}
       </Link>
 
+            <button
+              type="button"
+              className={`product-like${liked ? ' is-liked' : ''}`}
+              onClick={toggleLike}
+              aria-pressed={liked}
+              aria-label={liked ? `Remove ${title} from liked` : `Like ${title}`}
+              title={isLoggedIn ? (liked ? 'Remove from liked' : 'Add to liked') : 'Sign in to like'}
+            >
+              <Icon name="heart" />
+            </button>
       <div className="product-body">
         <span className="product-category">{categoryName}</span>
         <h3 className="product-name">
@@ -84,19 +94,7 @@ export default function ProductCard({ product }) {
 
         <div className="product-meta">
           <p className="product-retailer">Cheapest at <b>{retailer}</b> · {offers.length} {offers.length === 1 ? 'shop' : 'shops'}</p>
-          <div className="product-actions">
-            <button
-              type="button"
-              className={`product-like${liked ? ' is-liked' : ''}`}
-              onClick={toggleLike}
-              aria-pressed={liked}
-              aria-label={liked ? `Remove ${title} from liked` : `Like ${title}`}
-              title={isLoggedIn ? (liked ? 'Remove from liked' : 'Add to liked') : 'Sign in to like'}
-            >
-              <Icon name="heart" />
-              {liked ? 'Liked' : 'Like'}
-            </button>
-          </div>
+
         </div>
 
         <button
