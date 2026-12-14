@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { Icon, CategoryIcon } from '../../../components/ui/Icons';
 import { categories, ENABLED_CATEGORY_SLUGS } from '../data/categories';
 
@@ -17,6 +18,16 @@ function CategoryCard({ icon, name, count, slug }) {
 }
 
 export default function HomePage() {
+  const navigate = useNavigate();
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const submitSearch = (event) => {
+    event.preventDefault();
+    const q = searchTerm.trim();
+    if (!q) return;
+    navigate(`/search?q=${encodeURIComponent(q)}`);
+  };
+
   return (
     <main>
       <section className="hero" id="home">
@@ -24,7 +35,11 @@ export default function HomePage() {
         <p className="eyebrow">MERRY CHRISTMAS</p>
         <h1>Hardware Prices,<br /><span>Compared.</span></h1>
         <p className="hero-copy">Comparing 21,000+ PC parts across 38 UK retailers, prices read daily on popular<br className="desktop-break" /> parts.</p>
-        <div className="hero-search"><Icon name="search" /><input aria-label="Search components" placeholder="Search CPUs, GPUs, RAM..." /><button>Search</button></div>
+        <form className="hero-search" role="search" onSubmit={submitSearch}>
+          <Icon name="search" />
+          <input aria-label="Search components" placeholder="Search CPUs, GPUs, RAM..." value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} />
+          <button type="submit">Search</button>
+        </form>
         <div className="hero-links"><div><small>Build it from scratch?</small><strong>Select your parts!</strong><span>&gt;</span></div><div><small>Ready-made PC?</small><strong>Browse our Pre-builts.</strong><span>&gt;</span></div></div>
       </section>
 

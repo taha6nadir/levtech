@@ -18,8 +18,6 @@ import { selectCatalog } from '../../admin/catalogSlice';
 import { Icon } from '../../../components/ui/Icons';
 import '../../../styles/products.css';
 
-const CATEGORY = 'cpus';
-
 const SORT_OPTIONS = [
   { value: 'popular', label: 'Most Popular' },
   { value: 'price_asc', label: 'Cheapest' },
@@ -43,7 +41,11 @@ function priceLabel({ minPrice, maxPrice }) {
   return `up to £${maxPrice}`;
 }
 
-export default function CpusPage() {
+/**
+ * Shared listing page for a category and for global search.
+ * `category` is an API slug, or '' for a search across every category.
+ */
+export default function ProductListPage({ category = '', title = 'Products' }) {
   const dispatch = useDispatch();
   const products = useSelector(selectProducts);
   const total = useSelector(selectProductsTotal);
@@ -57,6 +59,7 @@ export default function CpusPage() {
   const urlQuery = searchParams.get('q') || '';
   const [filters, setFilters] = useState(() => ({ ...EMPTY_FILTERS, q: urlQuery }));
   const [searchDraft, setSearchDraft] = useState(urlQuery);
+  const [brandDraft, setBrandDraft] = useState('');
   const [priceDraft, setPriceDraft] = useState({ minPrice: '', maxPrice: '' });
   const [reloadKey, setReloadKey] = useState(0);
   const filtersRef = useRef(filters);
@@ -67,10 +70,10 @@ export default function CpusPage() {
     const active = override || filtersRef.current;
     pageRef.current = nextPage;
     requestRef.current?.abort();
-    const query = { category: CATEGORY, page: nextPage, limit: PAGE_SIZE, ...active };
+    const query = { category, page: nextPage, limit: PAGE_SIZE, ...active };
     dispatch(viewPage(query));
     requestRef.current = dispatch(fetchCategoryProducts(force ? { ...query, force } : query));
-  }, [dispatch]);
+  }, [dispatch, category]);
 
   const applyFilters = useCallback((patch) => {
     const next = { ...filtersRef.current, ...patch };
@@ -109,8 +112,8 @@ export default function CpusPage() {
 
   // Apply the local admin catalog (created / edited / deleted products) on top of the API page.
   const mergedProducts = useMemo(
-    () => applyCatalog(products, catalog, { page, filters }),
-    [products, catalog, page, filters]
+    () => applyCatalog(products, catalog, { page, filters, category }),
+    [products, catalog, page, filters, category]
   );
   const createdOnPage = mergedProducts.filter((item) => isLocalProduct(item.id)).length;
   const displayTotal = total + (page === 1 ? createdOnPage : 0);
@@ -129,6 +132,18 @@ export default function CpusPage() {
     updateUrlQuery('');
   };
 
+  const applyBrand = (event) => {
+    event.preventDefault();
+    const brand = brandDraft.trim();
+    if (brand === filtersRef.current.brand) return;
+    applyFilters({ brand });
+  };
+
+  const commitBrand = () => {
+    const brand = brandDraft.trim();
+    if (brand !== filtersRef.current.brand) applyFilters({ brand });
+  };
+
   const applyPrice = (event) => {
     event.preventDefault();
     applyFilters({
@@ -139,6 +154,7 @@ export default function CpusPage() {
 
   const clearFilters = () => {
     setSearchDraft('');
+    setBrandDraft('');
     setPriceDraft({ minPrice: '', maxPrice: '' });
     applyFilters(EMPTY_FILTERS);
     updateUrlQuery('');
@@ -150,8 +166,8 @@ export default function CpusPage() {
         <form className="products-search" role="search" onSubmit={submitSearch}>
           <Icon name="search" />
           <input
-            aria-label="Search CPUs"
-            placeholder="Search CPUs..."
+            aria-label={`Search ${title}`}
+            placeholder={`Search ${title}...`}
             value={searchDraft}
             onChange={(event) => setSearchDraft(event.target.value)}
           />
@@ -159,7 +175,7 @@ export default function CpusPage() {
           <button type="submit">Search</button>
         </form>
 
-        <div className="products-sort" aria-label="Sort CPUs">
+        <div className="products-sort" aria-label={`Sort ${title}`}>
           <span className="sort-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M8 12h11m-8 5h8" /><path d="M4 17V5m0 12-2-2m2 2 2-2" /></svg>SORT</span>
           {SORT_OPTIONS.map((option) => (
             <button
@@ -174,15 +190,17 @@ export default function CpusPage() {
           ))}
         </div>
 
-        <div className="products-filters" aria-label="CPU filters">
-          <label className="products-filter-field">
+        <div className="products-filters" aria-label="Product filters">
+          <form className="products-filter-field products-brand-filter" onSubmit={applyBrand}>
             <span>Brand</span>
-            <select value={filters.brand} onChange={(event) => applyFilters({ brand: event.target.value })}>
-              <option value="">All brands</option>
-              <option value="AMD">AMD</option>
-              <option value="Intel">Intel</option>
-            </select>
-          </label>
+            <input
+              aria-label="Brand"
+              placeholder="Any"
+              value={brandDraft}
+              onChange={(event) => setBrandDraft(event.target.value)}
+              onBlur={commitBrand}
+            />
+          </form>
           <form className="products-price-filter" onSubmit={applyPrice}>
             <span>Price £</span>
             <input
@@ -207,7 +225,7 @@ export default function CpusPage() {
       </div>
 
       <div className="products-results">
-        <h1 className="visually-hidden">CPUs</h1>
+        <h1 className="visually-hidden">{title}</h1>
         <div className="products-result-meta">
           <span>
             <b>{status === 'ready' ? displayTotal.toLocaleString('en-GB') : '…'}</b> products
@@ -219,17 +237,17 @@ export default function CpusPage() {
         </div>
 
         {(status === 'loading' || status === 'idle') && <div className="product-grid" aria-busy="true">{Array.from({ length: 6 }, (_, index) => <div className="product-card skeleton" key={index} />)}</div>}
-        {status === 'failed' && <div className="products-message"><h2>Couldn&apos;t load CPUs</h2><p>{error}</p><button type="button" onClick={retry}>Try again</button></div>}
+        {status === 'failed' && <div className="products-message"><h2>Couldn&apos;t load products</h2><p>{error}</p><button type="button" onClick={retry}>Try again</button></div>}
         {status === 'ready' && mergedProducts.length === 0 && (
           <div className="products-message">
-            <h2>No CPUs found</h2>
+            <h2>No products found</h2>
             <p>{hasFilters ? 'Try a different search or clear the filters.' : 'The API returned no products for this category.'}</p>
             {hasFilters && <button type="button" onClick={clearFilters}>Clear all filters</button>}
           </div>
         )}
         {status === 'ready' && mergedProducts.length > 0 && <>
           <div className="product-grid">{mergedProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div>
-          {totalPages > 1 && <nav className="products-pagination" aria-label="CPU product pages">
+          {totalPages > 1 && <nav className="products-pagination" aria-label="Product pages">
             <button className="pagination-arrow" type="button" onClick={() => load(page - 1)} disabled={page <= 1} aria-label="Previous page"><span className="chevron-left" /></button>
             {pages.map((item, index) => typeof item === 'number' ? <button className={`pagination-page${item === page ? ' active' : ''}`} type="button" key={item} onClick={() => item !== page && load(item)} aria-current={item === page ? 'page' : undefined} aria-label={`Page ${item}`}>{item}</button> : <span className="pagination-ellipsis" key={`${item}-${index}`} aria-hidden="true">...</span>)}
             <button className="pagination-arrow" type="button" onClick={() => load(page + 1)} disabled={page >= totalPages} aria-label="Next page"><span className="chevron-right" /></button>

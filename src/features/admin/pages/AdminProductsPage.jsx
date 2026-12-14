@@ -17,9 +17,9 @@ import {
   selectProductsStatus,
 } from '../../products/productsSlice';
 import { removeFavorite } from '../../favorites/favoritesSlice';
+import { categories } from '../../categories/data/categories';
 import '../../../styles/admin.css';
 
-const CATEGORY = 'cpus';
 const ADMIN_LIMIT = 50;
 
 const money = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
@@ -41,14 +41,18 @@ export default function AdminProductsPage() {
   const status = useSelector(selectProductsStatus);
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState(null);
+  const [category, setCategory] = useState('cpus');
 
   useEffect(() => {
-    const query = { category: CATEGORY, page: 1, limit: ADMIN_LIMIT };
+    const query = { category, page: 1, limit: ADMIN_LIMIT };
     dispatch(viewPage(query));
     dispatch(fetchCategoryProducts(query));
-  }, [dispatch]);
+  }, [dispatch, category]);
 
-  const products = useMemo(() => applyCatalog(apiProducts, catalog), [apiProducts, catalog]);
+  const products = useMemo(
+    () => applyCatalog(apiProducts, catalog, { category }),
+    [apiProducts, catalog, category]
+  );
 
   const openCreate = () => {
     setEditing(null);
@@ -91,6 +95,12 @@ export default function AdminProductsPage() {
           <p>Create, edit and delete CPUs. Changes are saved locally in this browser.</p>
         </div>
         <div className="admin-actions">
+          <label className="admin-category-field">
+            <span>Category</span>
+            <select value={category} onChange={(event) => setCategory(event.target.value)}>
+              {categories.map(([, name, , slug]) => <option key={slug} value={slug}>{name}</option>)}
+            </select>
+          </label>
           <button type="button" className="admin-primary" onClick={openCreate}>Add product</button>
           <button type="button" className="admin-ghost" onClick={resetAll}>Reset demo catalog</button>
         </div>
@@ -164,7 +174,7 @@ export default function AdminProductsPage() {
         </div>
       )}
 
-      {formOpen && <ProductFormModal product={editing} onClose={closeForm} onSubmit={saveProduct} />}
+      {formOpen && <ProductFormModal product={editing} defaultCategory={category} onClose={closeForm} onSubmit={saveProduct} />}
     </section>
   );
 }

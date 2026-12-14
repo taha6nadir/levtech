@@ -3,7 +3,10 @@
 .admin-heading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
 .admin-heading h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: -.8px; }
 .admin-heading p { margin: 0; color: var(--muted); font-size: 14px; }
-.admin-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.admin-actions { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.admin-category-field { display: grid; gap: 5px; color: #a1b3aa; font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+.admin-category-field select { height: 40px; min-width: 170px; padding: 0 10px; color: var(--white); background: #0b1712; border: 1px solid #26362d; font: 600 13px 'DM Sans', 'Segoe UI', sans-serif; text-transform: none; letter-spacing: 0; }
+.admin-category-field select:focus { outline: 0; border-color: var(--red); }
 
 .admin-primary, .admin-ghost, .admin-row-actions button, .admin-hidden button {
   height: 40px;
@@ -62,7 +65,11 @@
 .admin-form-legend { margin: 0; color: #a1b3aa; font-size: 10px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
 .admin-form-legend:not(:first-child) { margin-top: 8px; padding-top: 20px; border-top: 1px solid #1a2820; }
 
-.admin-form .auth-field input { width: 100%; }
+.admin-form .auth-field input,
+.admin-form .auth-field select { width: 100%; }
+.admin-form .auth-field select { height: 42px; padding: 0 12px; color: var(--white); background: #0b1712; border: 1px solid #26362d; outline: 0; font: 400 14px 'DM Sans', 'Segoe UI', sans-serif; text-transform: none; letter-spacing: 0; }
+.admin-form .auth-field select:focus { border-color: var(--red); }
+.admin-form .auth-field select option { color: #101611; background: #ffffff; }
 .admin-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
 /* Price field with inline currency symbol */
@@ -95,6 +102,7 @@
 .admin-preview-media img { width: 100%; height: 100%; padding: 10px; object-fit: contain; }
 .admin-preview-body { display: grid; gap: 6px; padding: 14px; }
 .admin-preview-brand { color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+.admin-preview-product-brand { color: var(--muted); font-size: 11px; }
 .admin-preview-body h3 { margin: 0; font-size: 14px; line-height: 1.35; }
 .admin-preview-price { font-size: 18px; font-weight: 800; }
 .admin-preview-stock { justify-self: start; padding: 2px 8px; font-size: 10px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; }

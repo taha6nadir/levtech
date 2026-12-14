@@ -1,22 +1,15 @@
-import { createContext, useCallback, useContext, useState } from 'react';
+import { createContext, useContext, useState } from 'react';
 
 const ROLE_KEY = 'vantaspec:role';
-const LEGACY_KEY = 'vantaspec:logged';
 const ROLES = ['customer', 'admin'];
 
 const AuthContext = createContext(null);
 
-/** Reads the saved role, migrating anyone signed in with the old boolean flag. */
+/** Reads the saved role. */
 function readRole() {
-  if (typeof window === 'undefined') return null;
   try {
     const stored = window.localStorage.getItem(ROLE_KEY);
     if (ROLES.includes(stored)) return stored;
-    if (window.localStorage.getItem(LEGACY_KEY) === 'true') {
-      window.localStorage.setItem(ROLE_KEY, 'customer');
-      window.localStorage.removeItem(LEGACY_KEY);
-      return 'customer';
-    }
   } catch {
     // Storage can be blocked; the user simply starts signed out.
   }
@@ -31,31 +24,30 @@ export function AuthProvider({ children }) {
   const [role, setRole] = useState(readRole);
   const [isModalOpen, setModalOpen] = useState(false);
 
-  const openLogin = useCallback(() => setModalOpen(true), []);
-  const closeLogin = useCallback(() => setModalOpen(false), []);
+  const openLogin = () => setModalOpen(true);
+  const closeLogin = () => setModalOpen(false);
 
-  const login = useCallback((selectedRole) => {
+  const login = (selectedRole) => {
     const next = ROLES.includes(selectedRole) ? selectedRole : 'customer';
     setRole(next);
     setModalOpen(false);
     try {
       window.localStorage.setItem(ROLE_KEY, next);
-      window.localStorage.removeItem(LEGACY_KEY);
     } catch {
       // Still logged in for this session if storage is blocked.
     }
-  }, []);
+  };
 
-  const logout = useCallback(() => {
+  const logout = () => {
     setRole(null);
     try {
       window.localStorage.removeItem(ROLE_KEY);
     } catch {
       // Nothing to clean up.
     }
-  }, []);
+  };
 
-  const hasRole = useCallback((name) => role === name, [role]);
+  const hasRole = (name) => role === name;
 
   return (
     <AuthContext.Provider

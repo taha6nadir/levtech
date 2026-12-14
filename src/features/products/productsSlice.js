@@ -5,8 +5,8 @@ export const PAGE_SIZE = 12;
 
 const EMPTY_PAGE = { products: [], total: 0, page: 1, totalPages: 1 };
 
-function makeQueryKey({ category = 'cpus', page = 1, limit = PAGE_SIZE, q = '', sort = '', brand = '', minPrice = '', maxPrice = '' } = {}) {
-  return [category, page, limit, q, sort, brand, minPrice, maxPrice].join('|');
+function makeQueryKey({ category = '', page = 1, limit = PAGE_SIZE, q = '', sort = '', brand = '', minPrice = '', maxPrice = '' } = {}) {
+  return [category || 'all', page, limit, q, sort, brand, minPrice, maxPrice].join('|');
 }
 
 /**
@@ -16,7 +16,7 @@ function makeQueryKey({ category = 'cpus', page = 1, limit = PAGE_SIZE, q = '', 
 export const fetchCategoryProducts = createAsyncThunk(
   'products/fetchCategoryProducts',
   async (arg = {}, { signal, rejectWithValue }) => {
-    const { category = 'cpus', page = 1, limit = PAGE_SIZE, q, sort, brand, minPrice, maxPrice } = arg;
+    const { category = '', page = 1, limit = PAGE_SIZE, q, sort, brand, minPrice, maxPrice } = arg;
     try {
       const data = await fetchProducts({ category, page, limit, q, sort, brand, minPrice, maxPrice, signal });
       return { ...data, key: makeQueryKey(arg) };

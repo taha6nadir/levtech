@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react';
+import { categories, categoryLabelBySlug } from '../../categories/data/categories';
 import '../../../styles/admin.css';
 
 const money = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
 
+const CATEGORY_OPTIONS = categories.map(([, name, , slug]) => ({ slug, name }));
+
 const EMPTY_DRAFT = {
   name: '',
+  category: 'cpus',
   brand: '',
   price: '',
   imageUrl: '',
@@ -13,11 +17,12 @@ const EMPTY_DRAFT = {
   inStock: true,
 };
 
-function toDraft(product) {
-  if (!product) return { ...EMPTY_DRAFT };
+function toDraft(product, defaultCategory = 'cpus') {
+  if (!product) return { ...EMPTY_DRAFT, category: defaultCategory };
   const offer = Array.isArray(product.prices) ? product.prices[0] : null;
   return {
     name: product.displayName || product.name || '',
+    category: product.category?.slug || 'cpus',
     brand: product.brand || '',
     price: offer && offer.price !== undefined ? String(offer.price) : '',
     imageUrl: product.imageUrl || product.officialImage || '',
@@ -27,15 +32,15 @@ function toDraft(product) {
   };
 }
 
-export default function ProductFormModal({ product, onClose, onSubmit }) {
-  const [draft, setDraft] = useState(() => toDraft(product));
+export default function ProductFormModal({ product, defaultCategory = 'cpus', onClose, onSubmit }) {
+  const [draft, setDraft] = useState(() => toDraft(product, defaultCategory));
   const [errors, setErrors] = useState({});
   const [imageBroken, setImageBroken] = useState(false);
 
   useEffect(() => {
-    setDraft(toDraft(product));
+    setDraft(toDraft(product, defaultCategory));
     setErrors({});
-  }, [product]);
+  }, [product, defaultCategory]);
 
   useEffect(() => {
     setImageBroken(false);
@@ -66,11 +71,14 @@ export default function ProductFormModal({ product, onClose, onSubmit }) {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
+    const categorySlug = draft.category || defaultCategory || 'cpus';
+
     onSubmit({
       name,
       displayName: name,
       brand: draft.brand.trim(),
       imageUrl: draft.imageUrl.trim(),
+      category: { name: categoryLabelBySlug[categorySlug] || categorySlug, slug: categorySlug },
       prices: [{
         price,
         retailer: draft.retailer.trim() || 'Your store',
@@ -116,6 +124,15 @@ export default function ProductFormModal({ product, onClose, onSubmit }) {
                 autoFocus
               />
               {errors.name && <em className="admin-field-error">{errors.name}</em>}
+            </label>
+
+            <label className="auth-field">
+              <span>Category</span>
+              <select value={draft.category} onChange={setField('category')}>
+                {CATEGORY_OPTIONS.map((option) => (
+                  <option key={option.slug} value={option.slug}>{option.name}</option>
+                ))}
+              </select>
             </label>
 
             <div className="admin-form-row">
@@ -174,8 +191,9 @@ export default function ProductFormModal({ product, onClose, onSubmit }) {
                   : <span>No image</span>}
               </div>
               <div className="admin-preview-body">
-                <span className="admin-preview-brand">{draft.brand.trim() || 'Brand'}</span>
+                <span className="admin-preview-brand">{categoryLabelBySlug[draft.category] || 'Category'}</span>
                 <h3>{draft.name.trim() || 'Product name'}</h3>
+                <span className="admin-preview-product-brand">{draft.brand.trim() || 'Brand'}</span>
                 <span className="admin-preview-price">{hasPrice ? money.format(priceNumber) : '£—'}</span>
                 <span className={`admin-preview-stock${draft.inStock ? ' is-in' : ' is-out'}`}>
                   {draft.inStock ? 'In stock' : 'Out of stock'}

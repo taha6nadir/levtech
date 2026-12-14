@@ -1,6 +1,6 @@
 // [icon, label, part count, API slug]
 export const categories = [
-  ['fan', 'Case Fans', '636', 'case-fans'], ['fan', 'Coolers', '741', 'coolers'], ['cpu', 'CPUs', '505', 'cpus'],
+  ['fan', 'Case Fans', '636', 'case-fans'], ['fan', 'CPU Coolers', '741', 'coolers'], ['cpu', 'CPUs', '505', 'cpus'],
   ['external-drive', 'External Storage', '444', 'external-storage'], ['gamepad', 'Game Controllers', '109', 'controllers'],
   ['headphones', 'Gaming Headsets', '555', 'headsets'], ['keyboard', 'Gaming Keyboards', '659', 'keyboards'],
   ['laptop', 'Gaming Laptops', '495', 'laptops'], ['mouse', 'Gaming Mice', '753', 'mice'],
@@ -10,7 +10,7 @@ export const categories = [
   ['motherboard', 'Motherboards', '3,249', 'motherboards'], ['cpu', 'NAS', '156', 'nas'],
   ['network', 'Network Cards', '118', 'network-cards'], ['switch', 'Network Switches', '757', 'network-switches'],
   ['case', 'PC Cases', '1,381', 'pc-cases'], ['speaker', 'PC Speakers', '45', 'speakers'],
-  ['computer', 'Prebuilt PCs', '1,071', 'prebuilts'], ['bolt', 'PSUs', '687', 'psus'],
+  ['computer', 'Prebuilt PCs', '1,071', 'prebuilts'], ['bolt', 'Power Supplies', '687', 'psus'],
   ['cpu', 'Rack Cabinets', '271', 'rack-cabinets'], ['ram', 'RAM', '1,058', 'ram'],
   ['server', 'Servers', '381', 'servers'], ['bolt', 'SSDs', '465', 'ssds'],
   ['drop', 'Thermal Paste', '36', 'thermal-paste'], ['battery', 'UPS', '646', 'ups'],
@@ -32,17 +32,12 @@ export const menuIconByName = {
   'HBA & RAID Cards': 'cpu', 'Mini PCs': 'computer',
 };
 
-// Menu labels that don't exactly match the grid label -> API slug.
-export const menuSlugByName = {
-  ...Object.fromEntries(categories.map(([, name, , slug]) => [name, slug])),
-  'Power Supplies': 'psus',
-  'CPU Coolers': 'coolers',
-};
+// Menu label -> API slug.
+export const menuSlugByName = Object.fromEntries(
+  categories.map(([, name, , slug]) => [name, slug])
+);
 
-// Every category the API can serve; only CPUs is wired to a page for now.
-export const API_CATEGORY_SLUGS = categories.map(([, , , slug]) => slug);
-
-// Categories that have a working products page today.
-export const ENABLED_CATEGORY_SLUGS = ['cpus'];
+// Every category the API serves now has a working products page.
+export const ENABLED_CATEGORY_SLUGS = categories.map(([, , , slug]) => slug);
 
 export const categoryLabelBySlug = Object.fromEntries(categories.map(([, name, , slug]) => [slug, name]));

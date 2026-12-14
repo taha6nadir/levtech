@@ -8,6 +8,10 @@ function lowestPrice(product) {
   return values.length ? Math.min(...values) : null;
 }
 
+function categorySlugOf(product) {
+  return product?.category?.slug || product?.categorySlug || 'cpus';
+}
+
 function matchesFilters(product, filters = {}) {
   const { q, brand, minPrice, maxPrice } = filters;
 
@@ -27,7 +31,7 @@ function matchesFilters(product, filters = {}) {
   return true;
 }
 
-export function applyCatalog(products, catalog, { page = 1, filters = {} } = {}) {
+export function applyCatalog(products, catalog, { page = 1, filters = {}, category = '' } = {}) {
   const list = Array.isArray(products) ? products : [];
   const created = Array.isArray(catalog?.created) ? catalog.created : [];
   const edits = catalog?.edits || {};
@@ -37,9 +41,14 @@ export function applyCatalog(products, catalog, { page = 1, filters = {} } = {})
     .filter((product) => !deletedIds.has(product.id))
     .map((product) => (edits[product.id] ? { ...product, ...edits[product.id] } : product));
 
-  // Local products are paginated client-side: they show on page 1 only.
+  // Local products are paginated client-side: they show on page 1 only and only
+  // in their own category (or anywhere when no category filter is given).
   const createdForPage = page === 1
-    ? created.filter((product) => !deletedIds.has(product.id) && matchesFilters(product, filters))
+    ? created.filter((product) => (
+      !deletedIds.has(product.id)
+      && (!category || categorySlugOf(product) === category)
+      && matchesFilters(product, filters)
+    ))
     : [];
 
   return [...createdForPage, ...apiProducts];

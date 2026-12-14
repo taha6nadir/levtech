@@ -64,4 +64,18 @@ export async function fetchProducts({ category, page = 1, limit = 24, q, sort, b
   };
 }
 
+/**
+ * There is no "get product by id" endpoint, so this rebuilds the product from
+ * a text search and only accepts an exact slug or id match.
+ * @param {string} slug Product slug (or id) taken from the URL.
+ * @returns {Promise<object|null>} The product, or null when it does not exist.
+ */
+export async function fetchProductBySlug(slug, { signal } = {}) {
+  const wanted = String(slug || '').trim();
+  if (!wanted) return null;
+
+  const data = await fetchProducts({ q: wanted.replace(/-/g, ' '), limit: 10, signal });
+  return data.products.find((product) => product.slug === wanted || product.id === wanted) || null;
+}
+
 export default api;

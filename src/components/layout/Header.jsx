@@ -44,7 +44,7 @@ export default function Header() {
     event.preventDefault();
     const q = searchTerm.trim();
     if (!q) return;
-    navigate(`/category/cpus?q=${encodeURIComponent(q)}`);
+    navigate(`/search?q=${encodeURIComponent(q)}`);
   };
 
   return (
@@ -57,7 +57,7 @@ export default function Header() {
       </nav>
       <form className="header-search" role="search" onSubmit={submitSearch}>
         <Icon name="search" />
-        <input aria-label="Search CPUs" placeholder="Search CPUs..." value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} />
+        <input aria-label="Search hardware" placeholder="Search hardware..." value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} />
       </form>
       <div className="header-actions">
         {isAdmin && <Link className="admin-link" to="/admin/products">Admin</Link>}
