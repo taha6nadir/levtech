@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/categories",
+      "destination": "/api/vantaspec?path=categories"
+    },
+    {
+      "source": "/api/products/:slug",
+      "destination": "/api/vantaspec?path=products/:slug"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -1,92 +1,27 @@
-import { createSlice } from "@reduxjs/toolkit";
-
-// Seed catalogue. Anything the admin creates or edits is persisted locally in
-// localStorage under the agreed `customCategories` key.
-const seedCategories = [
-    {
-        id: "category_001",
-        name: "Gaming Mice",
-        description: "Gaming mice and accessories",
-        image: "",
-        createdAt: "2026-12-06"
-    },
-    {
-        id: "category_002",
-        name: "Keyboards",
-        description: "Mechanical and membrane keyboards",
-        image: "",
-        createdAt: "2026-12-06"
-    },
-    {
-        id: "category_003",
-        name: "Headsets",
-        description: "Gaming headsets and audio gear",
-        image: "",
-        createdAt: "2026-12-06"
-    },
-    {
-        id: "category_004",
-        name: "Monitors",
-        description: "High refresh rate gaming monitors",
-        image: "",
-        createdAt: "2026-12-06"
-    },
-    {
-        id: "category_005",
-        name: "Controllers",
-        description: "Gamepads and controllers",
-        image: "",
-        createdAt: "2026-12-06"
-    },
-    {
-        id: "category_006",
-        name: "Accessories",
-        description: "Mousepads, cables and other accessories",
-        image: "",
-        createdAt: "2026-12-06"
-    }
-];
-
-function loadCategories() {
-    try {
-        const stored = JSON.parse(localStorage.getItem("customCategories"));
-        return Array.isArray(stored) ? stored : seedCategories;
-    } catch (error) {
-        return seedCategories;
-    }
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { fetchCategories } from '../../services/api';
+function loadOverrides() {
+  try { return JSON.parse(localStorage.getItem('levtech:category-overrides')) || {created: [], edits: {}, deleted: []}; }
+  catch { return {created: [], edits: {}, deleted: []}; }
 }
-
-function persistCategories(categories) {
-    localStorage.setItem("customCategories", JSON.stringify(categories));
+const overrides = loadOverrides();
+function merge(base, local) {
+  const deleted = new Set(local.deleted);
+  return [...base.filter(c=>!deleted.has(c.id)).map(c=>({...c,...local.edits[c.id]})), ...local.created.filter(c=>!deleted.has(c.id))];
 }
-
-const categoriesSlice = createSlice({
-    name: "categories",
-    initialState: {
-        categories: loadCategories()
-    },
-    reducers: {
-        addCategory: (state, action) => {
-            state.categories.push(action.payload);
-            persistCategories(state.categories);
-        },
-        updateCategory: (state, action) => {
-            const { id, name, description, image } = action.payload;
-            const category = state.categories.find((category) => category.id === id);
-
-            if (category) {
-                category.name = name;
-                category.description = description;
-                category.image = image;
-                persistCategories(state.categories);
-            }
-        },
-        deleteCategory: (state, action) => {
-            state.categories = state.categories.filter((category) => category.id !== action.payload);
-            persistCategories(state.categories);
-        }
-    }
+export const loadCategories = createAsyncThunk('categories/load', async (_, {signal}) => fetchCategories({signal}), {
+  condition: (_, {getState}) => !['loading','ready'].includes(getState().categories.status)
 });
-
-export const { addCategory, updateCategory, deleteCategory } = categoriesSlice.actions;
-export default categoriesSlice.reducer;
+const slice = createSlice({
+  name: 'categories',
+  initialState: { base: [], overrides, categories: merge([],overrides), status:'idle', error:null },
+  reducers: {
+    addCategory(state, {payload}) { state.overrides.created.push({...payload, slug:payload.slug || payload.id, source:'local'}); state.categories=merge(state.base,state.overrides); },
+    updateCategory(state,{payload}) { const local=state.overrides.created.find(c=>c.id===payload.id); if(local) Object.assign(local,payload); else state.overrides.edits[payload.id]={...state.overrides.edits[payload.id],...payload}; state.categories=merge(state.base,state.overrides); },
+    deleteCategory(state,{payload}) { state.overrides.created=state.overrides.created.filter(c=>c.id!==payload); if(state.base.some(c=>c.id===payload)) state.overrides.deleted.push(payload); delete state.overrides.edits[payload]; state.categories=merge(state.base,state.overrides); }
+  },
+  extraReducers:b=>b.addCase(loadCategories.pending,state=>{state.status='loading';state.error=null;}).addCase(loadCategories.fulfilled,(state,{payload})=>{state.base=payload;state.categories=merge(state.base,state.overrides);state.status='ready';}).addCase(loadCategories.rejected,(state,action)=>{state.status='failed';state.error=action.error.message || 'Could not load categories';})
+});
+export const {addCategory,updateCategory,deleteCategory}=slice.actions;
+export const selectCategories=state=>state.categories.categories;
+export default slice.reducer;
