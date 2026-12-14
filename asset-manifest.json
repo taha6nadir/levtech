@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/levtech/static/css/main.ce96c0b1.css",
-    "main.js": "/levtech/static/js/main.c598bde6.js",
+    "main.js": "/levtech/static/js/main.5ac7b7ba.js",
     "static/js/453.6900fbcc.chunk.js": "/levtech/static/js/453.6900fbcc.chunk.js",
     "static/media/levtech-hardware.svg": "/levtech/static/media/levtech-hardware.3dca778b850f1ff058a8822dbe088d12.svg",
     "static/media/levtech-logo.svg": "/levtech/static/media/levtech-logo.9662807ed1c9674cbf0560da7276ba06.svg",
@@ -9,11 +9,11 @@
     "static/media/levtech-profile-banner.svg": "/levtech/static/media/levtech-profile-banner.f6e8e28beb2890f5a641.svg",
     "index.html": "/levtech/index.html",
     "main.ce96c0b1.css.map": "/levtech/static/css/main.ce96c0b1.css.map",
-    "main.c598bde6.js.map": "/levtech/static/js/main.c598bde6.js.map",
+    "main.5ac7b7ba.js.map": "/levtech/static/js/main.5ac7b7ba.js.map",
     "453.6900fbcc.chunk.js.map": "/levtech/static/js/453.6900fbcc.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.ce96c0b1.css",
-    "static/js/main.c598bde6.js"
+    "static/js/main.5ac7b7ba.js"
   ]
 }
