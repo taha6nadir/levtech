@@ -8,7 +8,7 @@
 
 Explore PC components, build a shopping cart and manage a demo hardware store.
 
-[Live demo](https://taha6nadir.github.io/levtech/#/) · [Features](#features) · [Installation](#getting-started) · [Screenshots](#screenshots)
+[Features](#features) · [Installation](#getting-started) · [Screenshots](#screenshots)
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-2-764ABC?style=flat-square&logo=redux)
@@ -16,6 +16,12 @@ Explore PC components, build a shopping cart and manage a demo hardware store.
 ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Frontend-222222?style=flat-square&logo=github)
 
 </div>
+
+## Live Demo
+
+[![Open LevTech](https://img.shields.io/badge/OPEN_LEVTECH-LIVE_DEMO-E87524?style=for-the-badge&logo=github&logoColor=white)](https://taha6nadir.github.io/levtech/#/)
+
+**Website:** [https://taha6nadir.github.io/levtech/#/](https://taha6nadir.github.io/levtech/#/)
 
 ## About
 
