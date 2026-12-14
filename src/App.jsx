@@ -9,6 +9,9 @@ import './styles/administration.css';
 import AdminLayout from './components/layout/AdminLayout';
 import About from './components/common/About';
 import Header from './components/layout/Header';
+import Footer from './components/layout/Footer';
+import Feedback from './components/common/Feedback';
+import './styles/finishing.css';
 import NotFound from './components/common/NotFound';
 import HomePage from './features/categories/pages/HomePage';
 import CategoryPage from './features/products/pages/CategoryPage';
@@ -32,7 +35,7 @@ import AdminOrderDetails from './features/orders/pages/AdminOrderDetails';
 import { loadCategories } from './features/categories/categoriesSlice';
 
 function Shop({ children }) {
-  return <div className="home-page"><Header />{children}</div>;
+  return <div className="home-page"><Header />{children}<Footer /></div>;
 }
 function AdminDashboard() {
   const orders = useSelector(s=>s.orders.orders);
@@ -58,7 +61,7 @@ function NonAdminShopActions(){
 export default function App() {
   const dispatch = useDispatch();
   useEffect(() => { dispatch(loadCategories()); }, [dispatch]);
-  return <Routes>
+  return <><Feedback/><Routes>
     <Route path="/" element={<Shop><HomePage/></Shop>}/>
     <Route path="/products" element={<Shop><SearchPage/></Shop>}/>
     <Route path="/search" element={<Shop><SearchPage/></Shop>}/>
@@ -88,5 +91,5 @@ export default function App() {
       </Route>
     </Route>
     <Route path="*" element={<Shop><NotFound/></Shop>}/>
-  </Routes>;
+  </Routes></>;
 }

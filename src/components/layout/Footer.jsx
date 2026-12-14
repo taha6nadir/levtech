@@ -1,0 +1,3 @@
+import {Link} from 'react-router-dom';
+import logo from '../../assets/levtech-logo.svg';
+export default function Footer(){return <footer className="site-footer"><div className="footer-inner"><div><Link to="/"><img src={logo} alt="LevTech"/></Link><p>Find your next hardware upgrade.</p></div><div><h3>Explore</h3><Link to="/products">All products</Link><Link to="/about">About LevTech</Link></div><div><h3>Information</h3><p>Product data from VantaSpec.</p><p>Educational frontend project.</p></div></div><div className="footer-bottom">© {new Date().getFullYear()} LevTech <span>React &amp; Redux Toolkit</span></div></footer>}

@@ -1,0 +1,23 @@
+
+.home-page:not(.administration-shell){display:flex;flex-direction:column;min-height:100vh}
+.home-page:not(.administration-shell)>.site-footer{margin-top:auto}
+.home-page .brand img,.site-footer img{width:136px;height:40px;object-fit:contain;object-position:left center;display:block}
+.mobile-menu-toggle,.mobile-navigation{display:none}
+.site-footer{border-top:1px solid #263244;background:#0d1320;padding:32px clamp(16px,4vw,48px) 18px;color:#94a3b8;font-size:14px}
+.footer-inner{max-width:1300px;margin:auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:24px}
+.site-footer h3{color:#f8fafc;font-size:14px;margin:0 0 12px}
+.site-footer p{margin:7px 0;line-height:1.6}
+.site-footer a{display:block;color:#94a3b8;text-decoration:none;margin:8px 0}
+.site-footer a:hover{color:#60a5fa}
+.footer-bottom{max-width:1300px;margin:24px auto 0;border-top:1px solid #263244;padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.not-found-page{max-width:700px;width:100%;margin:auto;padding:70px 20px;text-align:center}
+.not-found-code{font-size:clamp(80px,15vw,150px);line-height:1;color:#60a5fa;font-weight:800;letter-spacing:-6px}
+.not-found-page h1{font-size:32px;margin:16px 0}
+.not-found-page p{color:#94a3b8;line-height:1.6}
+.not-found-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.levtech-toast{position:fixed;bottom:24px;right:24px;z-index:9999;max-width:calc(100vw - 48px);display:flex;align-items:center;gap:12px;padding:14px 18px;background:#111827;color:#f8fafc;border:1px solid #344258;border-radius:12px;box-shadow:0 8px 24px #0005;font:500 14px Inter,"Segoe UI",sans-serif}
+.levtech-toast>span{color:#86efac}.levtech-toast button{background:transparent;border:0;color:#94a3b8;cursor:pointer}
+.admin-pagination{display:flex;align-items:center;justify-content:center;gap:14px;margin:20px 0;color:#94a3b8;font-size:14px}
+.admin-pagination button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:850px){.home-page .site-header .main-nav,.home-page .site-header .account-links,.home-page .site-header>.sign-in{display:none}.home-page .site-header .mobile-menu-toggle{display:block;margin-left:auto;background:#1e293b;color:#f8fafc;border:1px solid #344258;border-radius:8px;width:42px;height:42px;font-size:22px}.home-page .site-header .header-actions{display:flex}.home-page .site-header .mobile-navigation{display:grid;flex-basis:100%;order:6;gap:6px;padding-top:12px;border-top:1px solid #263244}.mobile-navigation a,.mobile-navigation button{padding:12px;color:#f8fafc;text-decoration:none;background:#111827;border:0;border-radius:8px;text-align:left;font:inherit}.footer-inner{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.footer-inner{grid-template-columns:1fr}.home-page .brand img{width:112px}}

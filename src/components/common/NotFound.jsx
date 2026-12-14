@@ -1,13 +1,4 @@
 import { Link } from 'react-router-dom';
-
-export default function NotFound({ message = 'That category or page isn’t available.' }) {
-  return (
-    <section className="products-page">
-      <div className="products-message">
-        <h2>Page not found</h2>
-        <p>{message}</p>
-        <Link to="/">Back to home</Link>
-      </div>
-    </section>
-  );
+export default function NotFound({message='The page you are looking for could not be found.'}){
+  return <main className="not-found-page"><span className="not-found-code">404</span><h1>Page not found</h1><p>{message}</p><div className="not-found-actions"><Link className="customer-primary" to="/">Back to home</Link><Link className="customer-secondary" to="/products">Browse products</Link></div></main>;
 }
