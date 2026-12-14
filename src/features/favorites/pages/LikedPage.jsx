@@ -19,11 +19,13 @@ export default function LikedPage() {
             <p>Sign in to see the products you have saved.</p>
           </div>
         </div>
-        <div className="products-message">
+        <div className="products-message favorites-signin">
           <h2>Sign in to see your liked products</h2>
           <p>Your likes are saved on this device. Log in to view them.</p>
-          <button type="button" className="liked-login" onClick={openLogin}>Log in</button>
-          <Link to="/products">Browse all products</Link>
+          <div className="favorites-actions">
+            <button type="button" className="liked-login" onClick={openLogin}>Log in</button>
+            <Link className="customer-secondary" to="/products">Browse all products</Link>
+          </div>
         </div>
       </section>
     );
