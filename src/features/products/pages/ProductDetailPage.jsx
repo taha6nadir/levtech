@@ -1,3 +1,4 @@
+import { notify } from '../../../components/common/notify';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
@@ -195,6 +196,7 @@ export default function ProductDetailPage() {
       prices: product.prices,
       category: product.category,
     }));
+    notify('Favorites updated');
   };
 
   return (

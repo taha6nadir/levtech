@@ -1,3 +1,4 @@
+import { notify } from '../../../components/common/notify';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 import { Icon } from '../../../components/ui/Icons';
@@ -64,6 +65,7 @@ export default function ProductCard({ product }) {
       return;
     }
     dispatch(toggleFavorite(favoriteSnapshot(product)));
+    notify('Favorites updated');
   };
 
   return (

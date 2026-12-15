@@ -1,3 +1,4 @@
+import { notify } from '../../../components/common/notify';
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { cancelOrder, deleteOrder, formatDate, formatPrice, ORDER_STATUSES, selectOrderById, updateOrderStatus } from "../ordersSlice";
@@ -24,6 +25,7 @@ export function OrderDetailPage({ admin = false }) {
   function removeOrder() {
     if (window.confirm(`Permanently delete order ${order.id}?`)) {
       dispatch(deleteOrder(order.id));
+      notify('Order deleted');
       navigate(back, { replace: true });
     }
   }
@@ -52,11 +54,11 @@ export function OrderDetailPage({ admin = false }) {
           <h2 id="shipping-title">Shipping address</h2>
           <address>{shipping.fullName}<br />{shipping.address}<br />{shipping.city}<br />{shipping.phone}</address>
           {admin && <p>Customer ID: {order.userId}</p>}
-          {admin && <label>Order status<select value={order.status} onChange={(event) => dispatch(updateOrderStatus({ id: order.id, status: event.target.value }))}>
+          {admin && <label>Order status<select value={order.status} onChange={(event) => { dispatch(updateOrderStatus({ id: order.id, status: event.target.value })); notify('Order updated'); }}>
             {ORDER_STATUSES.map((status) => <option key={status}>{status}</option>)}
           </select></label>}
           <div className="commerce-actions">
-            {canCancel && <button type="button" onClick={() => { if (window.confirm(`Cancel order ${order.id}?`)) dispatch(cancelOrder(order.id)); }}>Cancel order</button>}
+            {canCancel && <button type="button" onClick={() => { if (window.confirm(`Cancel order ${order.id}?`)) { dispatch(cancelOrder(order.id)); notify('Order cancelled'); } }}>Cancel order</button>}
             {admin && <button type="button" onClick={removeOrder}>Delete order</button>}
           </div>
         </aside>

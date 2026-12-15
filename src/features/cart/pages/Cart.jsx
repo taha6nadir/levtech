@@ -1,3 +1,4 @@
+import { notify } from '../../../components/common/notify';
 import { useState } from "react";
 import { selectCommerceProducts } from "../../products/commerceSelectors";
 import { useDispatch, useSelector } from "react-redux";
@@ -30,14 +31,14 @@ export default function Cart() {
       {!items.length ? <section className="customer-empty"><span className="customer-empty-icon"><Icon name="cart"/></span><h2>Your cart is empty.</h2><p>Find your next upgrade in the catalogue and add it to your cart.</p><Link className="customer-primary" to="/products">Browse products</Link></section> : (
         <div className="commerce-columns cart-layout">
           <section className="cart-panel" aria-label="Cart items">
-            <div className="cart-panel-heading"><h2>Your items <span>{itemCount}</span></h2><button className="cart-text-button" type="button" onClick={()=>{if(window.confirm("Clear your cart?")){dispatch(clearCart());setError("");}}}>Clear cart</button></div>
+            <div className="cart-panel-heading"><h2>Your items <span>{itemCount}</span></h2><button className="cart-text-button" type="button" onClick={()=>{if(window.confirm("Clear your cart?")){dispatch(clearCart());notify('Cart cleared');setError("");}}}>Clear cart</button></div>
             <ul className="commerce-items cart-items">{items.map(item=>(
               <li key={item.productId} className="cart-row">
                 <Link className="cart-image" to={`/products/${encodeURIComponent(item.slug || item.productId)}`} aria-label={`View ${item.productName}`}>{item.image?<img src={item.image} alt=""/>:<Icon name="cart"/>}</Link>
                 <div className="cart-item-details"><Link className="cart-item-name" to={`/products/${encodeURIComponent(item.slug || item.productId)}`}>{item.productName}</Link><p>{formatPrice(item.unitPrice)} each</p>{item.stock!==null&&<small>{item.stock} in stock</small>}
                   <div className="cart-quantity" aria-label="Quantity controls"><button type="button" aria-label={`Decrease quantity for ${item.productName}`} disabled={item.quantity<=1} onClick={()=>changeQuantity(item,item.quantity-1)}>−</button><input aria-label={`Quantity for ${item.productName}`} type="number" min="1" step="1" max={item.stock??undefined} value={item.quantity} onChange={event=>changeQuantity(item,event.target.value)}/><button type="button" aria-label={`Increase quantity for ${item.productName}`} disabled={item.stock!==null&&item.quantity>=item.stock} onClick={()=>changeQuantity(item,item.quantity+1)}>+</button></div>
                 </div>
-                <div className="cart-item-end"><strong>{formatPrice(item.unitPrice*item.quantity)}</strong><button type="button" className="cart-text-button" onClick={()=>{dispatch(removeFromCart(item.productId));setError("");}}>Remove</button></div>
+                <div className="cart-item-end"><strong>{formatPrice(item.unitPrice*item.quantity)}</strong><button type="button" className="cart-text-button" onClick={()=>{dispatch(removeFromCart(item.productId));notify('Removed from cart');setError("");}}>Remove</button></div>
               </li>
             ))}</ul>
           </section>

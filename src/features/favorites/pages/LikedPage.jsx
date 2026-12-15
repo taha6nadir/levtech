@@ -1,3 +1,4 @@
+import { notify } from '../../../components/common/notify';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import ProductCard from '../../products/components/ProductCard';
@@ -40,7 +41,7 @@ export default function LikedPage() {
         </div>
         <div style={{display:"flex",gap:12,flexWrap:"wrap",alignItems:"center"}}>
           <Link className="customer-secondary" to="/products">Continue shopping →</Link>
-          {items.length > 0 && <button type="button" className="liked-clear" onClick={() => dispatch(clearFavorites())}>Clear all</button>}
+          {items.length > 0 && <button type="button" className="liked-clear" onClick={() => { dispatch(clearFavorites()); notify('Favorites cleared'); }}>Clear all</button>}
         </div>
       </div>
 

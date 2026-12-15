@@ -1,3 +1,4 @@
+import { notify } from '../../../components/common/notify';
 import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import ProductFormModal from '../components/ProductFormModal';
@@ -79,13 +80,15 @@ export default function AdminProductsPage() {
   const saveProduct = (values) => {
     if (editing) {
       dispatch(updateProduct({ id: editing.id, patch: values }));
+      notify('Product updated');
     } else {
       dispatch(createProduct({ id: makeLocalId(), ...values }));
+      notify('Product added');
     }
     setFormOpen(false);
   };
 
-  const removeProduct = product => setConfirmation({title:'Remove product?',message:product.displayName||product.name,action:()=>{dispatch(deleteProduct(product));dispatch(removeFavorite(product.id));}});
+  const removeProduct = product => setConfirmation({title:'Remove product?',message:product.displayName||product.name,action:()=>{dispatch(deleteProduct(product));notify('Product removed');dispatch(removeFavorite(product.id));}});
   const resetAll = () => setConfirmation({title:'Reset demo catalogue?',message:'All locally added, edited and hidden products will be reset.',action:()=>{dispatch(resetCatalog());}});
   const categoryNames=Object.fromEntries(categories.map(c=>[c.slug,c.name]));
   return (

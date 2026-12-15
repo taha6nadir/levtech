@@ -1,3 +1,4 @@
+import { notify } from '../../../components/common/notify';
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "../../../components/ui/Icons";
@@ -86,6 +87,7 @@ export default function Profile() {
 
     const profile = { id: user.id, firstName, lastName, username, email };
     dispatch(updateUser(profile));
+    notify('Account updated');
     dispatch(login({ ...profile, role: user.role, isActive: user.isActive, createdAt: user.createdAt }));
     setError("");
     setSuccess("Profile updated successfully.");

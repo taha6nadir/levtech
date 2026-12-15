@@ -1,3 +1,4 @@
+import { notify } from '../../../components/common/notify';
 import { selectCommerceProducts } from "../../products/commerceSelectors";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -34,8 +35,10 @@ export default function AdminCategories() {
     }
     if (form.id) {
       dispatch(updateCategory({ id: form.id, name, description, image }));
+      notify('Category updated');
     } else {
       dispatch(addCategory({ id: crypto.randomUUID(), name, description, image, createdAt: new Date().toISOString() }));
+      notify('Category added');
     }
     setForm(null);
     setError("");
@@ -48,6 +51,7 @@ export default function AdminCategories() {
     }
     if (window.confirm(`Delete ${category.name}?`)) {
       dispatch(deleteCategory(category.id));
+      notify('Category deleted');
       if (form?.id === category.id) setForm(null);
       setError("");
     }

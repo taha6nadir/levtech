@@ -1,3 +1,4 @@
+import { notify } from '../../../components/common/notify';
 import { useRef, useState } from "react";
 import { selectCommerceProducts } from "../../products/commerceSelectors";
 import { useDispatch, useSelector } from "react-redux";
@@ -44,6 +45,7 @@ export default function Checkout() {
         items: items.map(({ productId, productName, image, unitPrice, quantity }) => ({ productId, productName, image, unitPrice, quantity })),
         totalAmount: cartTotal(items), status: "Pending", shippingAddress, createdAt: new Date().toISOString(),
       }));
+      notify('Order placed');
     } catch (error) {
       submitted.current = false;
       setError("Could not save your order. Check browser storage availability and try again. Your cart has been kept.");
@@ -53,6 +55,7 @@ export default function Checkout() {
     let cartClearFailed = false;
     try {
       dispatch(clearCart());
+      notify('Cart cleared');
     } catch (error) {
       cartClearFailed = true;
     }

@@ -1,3 +1,4 @@
+import { notify } from '../../../components/common/notify';
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { login } from "../../auth/AuthSlice";
@@ -104,6 +105,7 @@ export default function ManageUsers() {
       }
 
       dispatch(updateUser({ id, ...profile }));
+      notify('Account updated');
       if (role !== user.role) {
         dispatch(updateUserRole({ id, role }));
       }
@@ -126,6 +128,7 @@ export default function ManageUsers() {
 
     if (window.confirm(`Delete ${user.username}'s account?`)) {
       dispatch(deleteUser(user.id));
+      notify('Account deleted');
       if (form?.id === user.id) {
         closeForm();
       }
