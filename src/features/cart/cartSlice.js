@@ -7,7 +7,8 @@ export const formatPrice = (value) => `£${Number(value || 0).toFixed(2)}`;
 
 function wholeQuantity(value) {
     const quantity = Number(value);
-    return Number.isFinite(quantity) ? Math.max(1, Math.floor(quantity)) : 1;
+    if (!Number.isFinite(quantity)) return 1;
+    return Math.max(1, Math.floor(quantity));
 }
 
 const cartSlice = createSlice({
@@ -16,7 +17,12 @@ const cartSlice = createSlice({
         items: []
     },
     reducers: {
-        replaceItems: (state, action) => { state.items = Array.isArray(action.payload) ? action.payload : []; },
+        replaceItems: (state, action) => {
+            state.items = [];
+            if (Array.isArray(action.payload)) {
+                state.items = action.payload;
+            }
+        },
         addToCart: (state, action) => {
             const { productId, quantity = 1, productName, unitPrice, image, stock, slug } = action.payload;
             const amount = wholeQuantity(quantity);
@@ -65,9 +71,12 @@ export const { addToCart, updateQuantity, removeFromCart, clearCart } = cartSlic
 export const selectCartItems = (state) => state.cart.items;
 export const selectCartCount = (state) =>
     state.cart.items.reduce((count, item) => count + item.quantity, 0);
-export const selectCartTotal = (state) =>
-    Math.round(
-        state.cart.items.reduce((total, item) => total + item.unitPrice * item.quantity, 0) * 100
-    ) / 100;
+export function selectCartTotal(state) {
+    let total = 0;
+    for (const item of state.cart.items) {
+        total += item.unitPrice * item.quantity;
+    }
+    return Math.round(total * 100) / 100;
+}
 
 export default cartSlice.reducer;

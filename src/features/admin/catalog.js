@@ -1,33 +1,32 @@
-// Merges the local admin catalog over the read-only API products.
-// The API has no write endpoints, so created/edited/deleted products are
-// stored in the Redux catalog slice (and localStorage) as a local overlay.
-
+// Les modifications admin sont locales : VantaSpec est en lecture seule.
 function lowestPrice(product) {
   const prices = Array.isArray(product?.prices) ? product.prices : [];
-  const values = prices.map((offer) => Number(offer.price)).filter((value) => Number.isFinite(value));
-  return values.length ? Math.min(...values) : null;
+  const values = prices.map(offer => Number(offer.price))
+    .filter(value => Number.isFinite(value));
+  if (values.length === 0) return null;
+  return Math.min(...values);
 }
 
 function categorySlugOf(product) {
   return product?.category?.slug || product?.categorySlug || 'cpus';
 }
 
+function hasValue(value) {
+  return value !== '' && value !== undefined && value !== null;
+}
+
 function matchesFilters(product, filters = {}) {
   const { q, brand, minPrice, maxPrice } = filters;
-
-  if (brand && String(product.brand || '').toLowerCase() !== String(brand).toLowerCase()) return false;
-
-  const price = lowestPrice(product);
-  const hasMin = minPrice !== '' && minPrice !== undefined && minPrice !== null;
-  const hasMax = maxPrice !== '' && maxPrice !== undefined && maxPrice !== null;
-  if (hasMin && (price === null || price < Number(minPrice))) return false;
-  if (hasMax && (price === null || price > Number(maxPrice))) return false;
-
-  if (q) {
-    const haystack = `${product.displayName || ''} ${product.name || ''} ${product.brand || ''}`.toLowerCase();
-    if (!haystack.includes(String(q).toLowerCase())) return false;
+  if (brand && String(product.brand || '').toLowerCase() !== String(brand).toLowerCase()) {
+    return false;
   }
-
+  const price = lowestPrice(product);
+  if (hasValue(minPrice) && (price === null || price < Number(minPrice))) return false;
+  if (hasValue(maxPrice) && (price === null || price > Number(maxPrice))) return false;
+  if (q) {
+    const text = (product.displayName || '') + ' ' + (product.name || '') + ' ' + (product.brand || '');
+    if (!text.toLowerCase().includes(String(q).toLowerCase())) return false;
+  }
   return true;
 }
 
@@ -35,23 +34,29 @@ export function applyCatalog(products, catalog, { page = 1, filters = {}, catego
   const list = Array.isArray(products) ? products : [];
   const created = Array.isArray(catalog?.created) ? catalog.created : [];
   const edits = catalog?.edits || {};
-  const deletedIds = new Set((catalog?.deleted || []).map((item) => item.id));
+  const deletedIds = (catalog?.deleted || []).map(item => item.id);
+  const result = [];
 
-  const apiProducts = list
-    .filter((product) => !deletedIds.has(product.id))
-    .map((product) => (edits[product.id] ? { ...product, ...edits[product.id] } : product));
+  // Ajouter les produits créés par l'admin sur la première page.
+  if (page === 1) {
+    for (const product of created) {
+      if (deletedIds.includes(product.id)) continue;
+      if (category && categorySlugOf(product) !== category) continue;
+      if (!matchesFilters(product, filters)) continue;
+      result.push(product);
+    }
+  }
 
-  // Local products are paginated client-side: they show on page 1 only and only
-  // in their own category (or anywhere when no category filter is given).
-  const createdForPage = page === 1
-    ? created.filter((product) => (
-      !deletedIds.has(product.id)
-      && (!category || categorySlugOf(product) === category)
-      && matchesFilters(product, filters)
-    ))
-    : [];
-
-  return [...createdForPage, ...apiProducts];
+  // Afficher les produits API, sauf ceux supprimés localement.
+  for (const product of list) {
+    if (deletedIds.includes(product.id)) continue;
+    if (edits[product.id]) {
+      result.push({ ...product, ...edits[product.id] });
+    } else {
+      result.push(product);
+    }
+  }
+  return result;
 }
 
 export function isLocalProduct(id) {

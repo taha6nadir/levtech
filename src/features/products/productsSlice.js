@@ -6,7 +6,9 @@ export const PAGE_SIZE = 12;
 const EMPTY_PAGE = { products: [], total: 0, page: 1, totalPages: 1 };
 
 function makeQueryKey({ category = '', page = 1, limit = PAGE_SIZE, q = '', sort = '', brand = '', minPrice = '', maxPrice = '' } = {}) {
-  return [category || 'all', page, limit, q, sort, brand, minPrice, maxPrice].join('|');
+  // Une clé par combinaison de filtres et numéro de page.
+  const values = [category || 'all', page, limit, q, sort, brand, minPrice, maxPrice];
+  return values.join('|');
 }
 
 /**
@@ -28,7 +30,9 @@ export const fetchCategoryProducts = createAsyncThunk(
   {
     condition: (arg = {}, { getState }) => {
       if (arg.force) return true;
-      return !getState().products.pages[makeQueryKey(arg)];
+      const key = makeQueryKey(arg);
+      const pages = getState().products.pages;
+      return !pages[key];
     },
   }
 );
@@ -51,7 +55,8 @@ const productsSlice = createSlice({
       const key = makeQueryKey(action.payload);
       state.currentKey = key;
       state.error = null;
-      state.status = state.pages[key] ? 'ready' : 'loading';
+      state.status = 'loading';
+      if (state.pages[key]) state.status = 'ready';
     },
     clearProductCache() {
       return initialState;
@@ -84,7 +89,10 @@ const productsSlice = createSlice({
 
 export const { viewPage, clearProductCache } = productsSlice.actions;
 
-const selectCurrentPage = (state) => state.products.pages[state.products.currentKey] || EMPTY_PAGE;
+function selectCurrentPage(state) {
+  const key = state.products.currentKey;
+  return state.products.pages[key] || EMPTY_PAGE;
+}
 
 export const selectProducts = (state) => selectCurrentPage(state).products;
 export const selectProductsTotal = (state) => selectCurrentPage(state).total;
